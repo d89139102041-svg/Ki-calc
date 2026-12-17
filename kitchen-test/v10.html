@@ -1293,6 +1293,15 @@ function saw11(items,L,B,K,margin){
  }
  }
  let cut=choices.sort((a,b)=>a.score-b.score)[0];
+ let origin=list.find(p=>p.x===x&&p.y===y&&p.split11);
+ if(origin){
+ let vertical=origin.split11.vertical;
+ if(origin.w===w)vertical=false;
+ else if(origin.h===h)vertical=true;
+ let pos=vertical?x+origin.w:y+origin.h;
+ let first=list.filter(p=>vertical?p.x+p.w<=pos:p.y+p.h<=pos),second=list.filter(p=>vertical?p.x>=pos+K:p.y>=pos+K);
+ if(first.length+second.length===list.length&&pos+K<=(vertical?x+w:y+h))cut={vertical,axis:vertical?"x":"y",pos,start:vertical?x:y,left:first,right:second};
+ }
  if(!cut){blocked.push(...list);return}
  let {vertical,axis,pos,start,left,right}=cut;
  steps.push({x,y,w,h,axis,pos,offset:pos-start});
@@ -2170,6 +2179,7 @@ return {...base10,old10,new10,...(choice10(0)?{...new10,missing:new10.errors,war
  let f=best.slot,u=f.l-w-K,v=f.b-h-K;
  boards[j]=boards[j].filter(z=>z!==f);
  let vert=criterion===1?u<v:u>=v;
+ placed[placed.length-1].split11={vertical:vert,sw:f.l-K,sh:f.b-K};
  if(u>K)boards[j].push({x:X,y,l:u,b:vert?f.b:h+K});
  if(v>K)boards[j].push({x,y:Y,l:vert?w+K:f.l,b:v});
  continue
