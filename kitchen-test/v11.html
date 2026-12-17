@@ -1,0 +1,2406 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex" /><title>
+    Кухонная история · Проект кухни
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f4ee;
+      color: #213732;
+      font:
+        14px Arial,
+        sans-serif;
+    }
+    header,
+    nav,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      background: #173e38;
+      color: white;
+      padding: 14px 20px;
+    }
+    header b {
+      font: 23px Georgia;
+      margin-right: auto;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #d9ded8;
+      border-radius: 9px;
+      padding: 10px;
+      background: white;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:hover,
+    button.on,
+    header button,
+    footer button {
+      background: #286357;
+      color: white;
+      border-color: #286357;
+    }
+    header button:hover,
+    footer button:hover,
+    .accent {
+      background: #f5c07c;
+      color: #213732;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      height: calc(100dvh - 133px);
+      min-height: 480px;
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    nav {
+      padding: 14px;
+    }
+    #view {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      touch-action: none;
+      background: radial-gradient(#fff, #edece4);
+      overflow: hidden;
+    }
+    canvas,
+    svg {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+    aside {
+      background: white;
+      padding: 18px;
+      overflow: auto;
+    }
+    h2 {
+      font: 24px Georgia;
+      margin: 16px 0;
+    }
+    h3 {
+      margin: 20px 0 10px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    label input,
+    select {
+      width: 46%;
+      min-width: 0;
+    }
+    input[type="color"] {
+      height: 36px;
+      padding: 3px;
+    }
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+    }
+    small,
+    p {
+      line-height: 1.5;
+      color: #5e6d65;
+    }
+    footer b {
+      font-size: 20px;
+      margin-right: auto;
+    }
+    footer small {
+      color: #cbe0d8;
+    }
+    dialog {
+      border: 0;
+      border-radius: 15px;
+      color: inherit;
+      width: min(900px, 96%);
+      padding: 20px;
+    }
+    dialog::backdrop {
+      background: #162c2980;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+    }
+    td,
+    th {
+      padding: 9px 4px;
+      text-align: left;
+      border-bottom: 1px solid #deded8;
+    }
+    #strip {
+      padding: 12px;
+      display: flex;
+      gap: 5px;
+      overflow: auto;
+    }
+    #strip button {
+      white-space: nowrap;
+    }
+    #hint {
+      position: absolute;
+      bottom: 8px;
+      left: 12px;
+      pointer-events: none;
+    }
+    #paper {
+      overflow: auto;
+    }
+    .sheet {
+      position: relative;
+      background: #eee9df;
+      margin: 10px 0;
+      aspect-ratio: 2800/2070;
+      max-width: 620px;
+    }
+    .sheet div {
+      position: absolute;
+      background: #bed5c9;
+      border: 1px solid white;
+      overflow: hidden;
+      font-size: 11px;
+      padding: 3px;
+    }
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 100%;
+        height: auto;
+      }
+      article {
+        height: 50dvh;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #f5f4ee;
+      }
+      header,
+      footer,
+      nav {
+        padding: 8px;
+      }
+      header b {
+        width: 100%;
+        font-size: 20px;
+      }
+      button {
+        padding: 8px;
+        font-size: 12px;
+      }
+      nav {
+        gap: 4px;
+      }
+      #strip {
+        padding: 6px;
+      }
+      aside {
+        overflow: visible;
+      }
+      footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        gap: 4px;
+      }
+      footer small {
+        display: none;
+      }
+      footer b {
+        font-size: 16px;
+      }
+      footer button {
+        padding: 6px;
+      }
+      #hint {
+        font-size: 10px;
+      }
+    }
+    @media print {
+      body > *:not(dialog),
+      dialog button {
+        display: none !important;
+      }
+      dialog[open],
+      #paper {
+        display: block;
+        position: static;
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+      }
+      tr,
+      .sheet {
+        break-inside: avoid;
+      }
+    }
+    details,.offer{margin:12px 0;background:#f5f6f1;border:1px solid #d9e0d8;border-radius:12px;padding:11px}
+    summary{cursor:pointer;font-weight:bold}
+    .offer strong{display:block;margin:8px 0}
+    #tabs button{padding:8px;font-size:13px}
+    #edit p{margin:8px 0}
+    .printmark{display:none} @media print{.printmark{display:inline}#paper{overflow:visible}dialog[open]{width:100%}}
+    :root{--blue:#204f81;--line:#dce1e7;--rail:82px;--gap:10px;--head:66px}
+    body{height:100dvh;overflow:hidden;background:#f1f3f5;color:#202730;font:14px/1.35 system-ui,Arial,sans-serif}
+    button,input,select{background:white;border:1px solid #d6dce2;color:inherit;padding:9px 11px;border-radius:8px;font-size:13px;min-width:0}
+    button{font-weight:550;transition:background .12s}
+    button:hover,button.on,header button:hover{background:#e6effa;border-color:#7799ba;color:#173f68}
+    button:focus-visible{outline:2px solid #3470a7}
+    header{height:var(--head);padding:0 16px;background:none;color:inherit;flex-wrap:nowrap;gap:8px}
+    header button{display:flex;align-items:center;gap:8px;background:white;color:inherit;border-color:var(--line);padding:10px 14px}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto;font-weight:700;font-size:17px;line-height:1.2}
+    .brand em{font-size:10px;letter-spacing:1.4px;font-style:normal;display:block;color:#657180;margin-top:4px}
+    .brand i{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--blue);color:white}
+    main{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);gap:var(--gap);height:calc(100dvh - var(--head));padding:0 16px 10px;min-height:0;grid-template-rows:minmax(0,1fr)}
+    .rail,article,aside{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #21344806}
+    .rail{align-self:start;max-height:100%;overflow:auto;scrollbar-width:thin;padding:4px}
+    .rail button{border:1px solid transparent;background:none;display:flex;width:100%;align-items:center;justify-content:center;flex-direction:column;gap:4px;font:500 11px/1.1 system-ui;padding:5px 0;min-height:clamp(45px,6.5dvh,60px)}
+    .rail button.on,.rail button:hover{background:#e7eff9;border-color:#95b0ce;color:#173f68}
+    svg.ic{position:static;display:block;width:19px;height:19px;flex-shrink:0;pointer-events:none}
+    .rail hr,aside hr{border:0;border-top:1px solid #e6e9ed;margin:5px 7px}
+    article{position:relative;top:auto;height:auto;z-index:0;overflow:hidden}
+    #view{background:#fafaf8}
+    #hint{position:absolute;top:9px;right:9px;left:auto;bottom:auto;padding:5px 8px;border:1px solid #e4e7eb;border-radius:7px;background:#ffffffdc;font-size:11px;color:#596570;max-width:94%}
+    aside{position:absolute;z-index:3;top:0;right:calc(var(--rail) + var(--gap) + 16px);width:min(398px,calc(100% - 2 * var(--rail) - 2 * var(--gap) - 32px));max-height:calc(100% - 10px);padding:0;overflow:auto;box-shadow:0 7px 26px #1e324622;overscroll-behavior:contain;scrollbar-width:thin}
+    aside.left{left:calc(var(--rail) + var(--gap) + 16px);right:auto}
+    aside[hidden]{display:none}
+    #panelTitle{position:sticky;top:0;z-index:2;background:white;border-bottom:1px solid var(--line);padding:13px 16px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+    #panelTitle small{display:block;font-size:12px;font-weight:400;margin-top:3px}
+    #panelTitle button{border:none;font-size:20px;padding:3px 9px}
+    #edit{padding:13px 15px 18px;font-size:13px}
+    h2,h3{font:650 15px system-ui;margin:16px 0 9px}
+    #edit>h2:first-child{display:none}
+    p,small,label{color:#586371}
+    #edit label{margin:10px 0}
+    #edit button{margin:2px 1px}
+    #edit .row{gap:4px}
+    .wide,.menuitem{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:12px}
+    #edit .menuitem{border:none;margin:0;padding:12px 6px}
+    .menuitem span{margin-right:auto}
+    .cards,.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    .pairs{grid-template-columns:1fr 1fr}
+    .cards button{display:flex;position:relative;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:12px;padding:10px 2px}
+    .cards button:before{content:"+";position:absolute;right:5px;top:2px;color:var(--blue)}
+    .cards small{font-weight:400;font-size:11px}
+    .kicker{letter-spacing:.65px;text-transform:uppercase;font-size:11px;font-weight:650;color:#616976;margin:17px 0 7px}
+    .item{display:flex;align-items:stretch;gap:2px}
+    .item button{padding:7px 8px}
+    .item button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}
+    .item small{display:block;font-weight:400}
+    .swatches{display:flex;flex-wrap:wrap;gap:8px}
+    .swatches button{border-radius:50%;width:33px;height:33px;padding:0}
+    .swatches button.on{outline:2px solid var(--blue);outline-offset:2px}
+    .metric{border:1px solid var(--line);border-radius:9px;padding:10px;margin:9px 0;background:#f8fafc;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .metric strong{color:var(--blue)}
+    .primary{background:#204f81;color:white}
+    #edit .disabled{padding:9px;color:#737f89;background:#f5f6f7;border-radius:7px}
+    #edit table{font-size:12px}
+    #edit td{padding:6px 4px}
+    dialog{border-radius:14px;max-height:94dvh}
+    dialog::backdrop{background:#192a4140}
+    .focus header,.focus .rail{display:none}
+    .focus main{height:100dvh;grid-template-columns:1fr;padding:4px}
+    #exit{display:none;position:absolute;z-index:5;bottom:12px;right:12px}
+    .focus #exit{display:block}
+    .focus aside{display:none}
+    @media(max-width:780px){
+      :root{--rail:61px;--gap:4px;--head:55px}
+      header{padding:0 6px;gap:4px}
+      main{padding:0 4px 5px}
+      .brand{font-size:13px;gap:4px}.brand em{font-size:8px;letter-spacing:.5px}
+      .brand i{display:none}
+      header button{padding:8px 6px;font-size:11px;gap:3px}
+      header button svg.ic{width:14px}
+      .rail{padding:2px;scrollbar-width:none}
+      .rail button{font-size:9px;min-height:clamp(42px,7.5dvh,55px)}
+      aside,aside.left{left:auto;right:calc(var(--rail) + 8px);width:calc(100% - var(--rail) - 12px);max-height:calc(100% - 5px)}
+      aside.left{left:calc(var(--rail) + 8px);right:auto}
+      #edit{padding:10px}
+      #panelTitle{padding:9px 10px}
+      #edit button{font-size:12px;padding:8px 6px}
+      #edit .cards button{font-size:11px;padding:10px 2px}
+      #hint{font-size:9px}
+      input,select{font-size:14px}
+    }
+    @media(max-width:420px){header button svg.ic{display:none}.brand{max-width:105px}.brand em{display:none}}
+    @media print{dialog[open]{max-height:none}body{height:auto;overflow:visible}}
+    #edit .profile button{font-size:11px}.profile button:before{display:none}
+    .door{display:block;height:48px;width:31px;background:#eae7df;border:1px solid #898b88;box-shadow:inset 0 0 0 3px #e9e7df,inset 0 0 0 4px #aba99f}
+    .d1,.d3,.d4,.d8,.d9,.d10{box-shadow:inset 0 0 0 5px #d9d7cf,inset 0 0 0 6px #9e9e97}
+    .d5{box-shadow:none}.d12{background:repeating-linear-gradient(#eae7df 0 7px,#aaa 8px)}.d13,.d14{background:repeating-linear-gradient(90deg,#eae7df 0 4px,#aaa 5px)}
+    .full5{width:98vw;max-width:98vw;height:96dvh;max-height:96dvh;background:#f3f5f7}
+    .cutlayout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}
+    .cutbar{background:white;border-radius:12px;padding:12px}
+    .cutbar button{margin:2px;font-size:12px}
+    #board{overflow:auto}#board .sheet{max-width:none;width:100%}
+    #board .sheet div{background:#fff;border:1px solid #468974}
+    .sheet.inactive{display:none}.memo{font-size:12px}
+    @media(max-width:760px){.cutlayout{display:flex;flex-direction:column-reverse}}
+    @media print{.cutbar{display:none}.cutlayout{display:block}.sheet.inactive{display:block}.full5{height:auto;max-height:none}#board{overflow:visible}#board .sheet{width:100%!important}}
+  .rate10{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 25% 25%;gap:6px;padding:6px 0;border-bottom:1px solid #e3e8e7}#work10 label{display:block;font-size:13px}#work10 input,#work10 select{width:100%;min-width:0;max-width:100%;padding:8px;border:1px solid #bfcac6;border-radius:7px}#work10 summary{cursor:pointer;font-weight:600;padding:12px;background:#eef4f1;margin:4px 0}#work10 footer button{background:#185649;color:white;padding:12px;border-radius:10px}.labels11{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}.labels11 article{border:1px dashed #444;padding:4mm;break-inside:avoid;overflow-wrap:anywhere;color:#142d29}.labels11 h3,.labels11 p{margin:5px 0}.labels11 strong{font-size:20px}@media print{.labels11{display:block}.labels11 article{display:inline-block;width:48%;vertical-align:top;box-sizing:border-box}dialog:has(.labels11) button{display:none}}</style>
+  <header id="bar"></header>
+  <main>
+    <div class="rail" id="leftRail" aria-label="Материалы и расчёт"></div>
+    <article><div id="view"><small id="hint"></small></div></article>
+    <div class="rail" id="rightRail" aria-label="Проектирование"></div>
+    <aside id="panel" hidden><div id="panelTitle"></div><div id="edit"></div></aside>
+    <button id="exit" onclick="focusMode()">Вернуться к меню</button>
+  </main>
+  <style>
+#store8{width:min(920px,96vw);padding:16px;background:#f6f7f4;color:#26372e;max-height:92dvh}
+#store8 header{position:sticky;top:-16px;background:#f6f7f4;z-index:2;padding:8px 0;display:block;height:auto}
+#store8 select,#store8 input{width:100%;min-width:0;padding:9px;font-size:16px;border:1px solid #ccd5cd;border-radius:8px;background:white;color:#26372e}
+#store8 article{background:white;margin:8px 0;padding:13px;border-radius:12px;line-height:1.5}
+#store8 small{display:block;color:#566658}
+#store8 button{padding:9px;margin:2px;border-radius:8px;background:#e1e9e3;color:#253c2c;height:auto;width:auto}
+#store8 button.on{background:#255443;color:white}
+#store8 .grid8{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#store8 label{display:block;font-size:12px}
+</style>
+<dialog id="store8"><header><button style="float:right" onclick="$('store8').close()">Готово ×</button><h3>Каталог материалов</h3>
+<div class="grid8"><select id="section8" aria-label="Категория" onchange="paint8()"></select><input id="find8" type="search" placeholder="Поиск, артикул" oninput="paint8()"></div>
+<div id="sum8"></div></header>
+<p>Цены демо. Свои ставки сохраняются в проекте. Автовыбор заменяет соответствующую ставку. Ручные позиции прибавляются к смете.</p>
+<button onclick="export8()">Весь прайс CSV</button><button onclick="export8(true)">Выбор CSV</button>
+<div id="items8"></div></dialog>
+<dialog id="modal">
+    <button style="float: right" onclick="modal.close()">Закрыть ×</button>
+    <div id="paper"></div>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="catalog11.js"></script><script src="back11.js"></script>
+  <script>function upperBack11(m){
+ const b=back11(widthUp(layout()[i]),sizeOf(m).v,sizeOf(m).r,mode11(m,s.ui.back));
+ return tag("Задняя стенка ХДФ 3 мм")+["Как у кухни","Прежняя","В паз","Прибить","Из остатков"].map((n,j)=>btn(n,"s.m[i].mount11="+j+";refresh()",(m.mount11||0)===j)).join("")+
+ "<p>ХДФ "+b.width+" × "+b.height+" мм · глубина корпуса "+b.depth+" мм. "+(b.groove?"Паз 3,4 × 5 мм, от задней кромки 10 мм.":"Накладная, отступ 3 мм по периметру.")+"</p>"+(mode11(m,s.ui.back)===3?"<p>Подбор остатков вручную. В раскрое учтена целая деталь.</p>":"")
+}
+
+const sections10=[["Кухня и доставка","Без света|Со светом|МДФ без света|ЛДСП без света|Люмерия без света|Доставка",[2.3,2.4,null,null,2.4,2500]],["Фасады","МДФ · ₽/м²|МДФ · ×|ЛДСП · ₽/м²|ЛДСП · ×|Люмерия · ₽/м²|Люмерия · ×|Маттелья · ₽/м²|Маттелья · ×|Эларисса · ₽/м²|Эларисса · ×|Панель без марки · ₽/м²|Панель без марки · ×|Алюминиевая рамка со стеклом · ₽/м²|Алюминиевая рамка со стеклом · ×",[6500,1.25,null,1,4200,1,4600,1,5900,1,3900,1,8500,1]],["Плиты и комплектующие","ЛДСП · лист|ХДФ · лист|Кромка 0,4 мм · м|Кромка 1 мм · м|Кромка 2 мм · м|Столешница · заготовка|Стеновая панель · заготовка|Планка стыка|Стяжка столешницы|Герметик|Торцевая планка|Планка стыка панели|Пароизоляция · полоса|Пристенный плинтус · хлыст|Торцевая кромка столешницы",[3680,1490,12,16,23,null,null,150,85,270,150,150,150,700,180]],["Фурнитура","Петли накладные|Петли для алюминия|Подъёмники · комплект|Ножки|Навесы|Полкодержатели|Полкодержатели стекла|Ручки|Ручка-профиль|Толкатели|Шариковые направляющие · пара|Роликовые направляющие · пара|Скрытые направляющие · пара|Бутылочница 150|Бутылочница 200|Бутылочница 300|Gola L · м|Gola C · м|Цоколь пластиковый · хлыст|Стеклянная полка|Захват ящика · пара",[145,290,1800,52,105,9,35,235,320,250,650,395,1290,4200,4800,5900,850,1100,1400,950,260]],["Крепёж","Конфирматы|Заглушки конфирматов|Эксцентрики|Шканты|Заглушки эксцентриков|Саморезы 3,5×16|Гвозди или скобы|Клипсы цоколя ЛДСП|Клипсы пластикового цоколя|Крепёж карниза|Шина навесная · хлыст|Саморезы 4×30|Кронштейн столешницы|Уголок к полу|Межсекционная стяжка",[2,2,22,3,3,1,1,7,14,12,655,3,450,120,32]],["Подсветка","Лента · 5 м|Профиль · 2 м|Рассеиватель · 2 м|Блок питания|Провод · отрезок|Распределитель|Коннектор|Управление|RGB-контроллер|Датчик двери|Заглушки · пара|Клипсы|Светолад СЛ-01 · 2 м|Светолад СЛ-02 · 2 м|Светолад СЛ-03 · 2 м|Светолад СЛ-04 · 2 м|Светолад СЛ-05 · 2 м|Светолад СЛ-06 · 2 м|Светолад СЛ-07 · 2 м",[1200,850,280,1500,180,220,90,450,790,380,100,30,780,890,1050,1750,980,980,1320]],["Техника и мойка","Варочная панель|Духовка|СВЧ|Посудомойка|Холодильник|Островная вытяжка|Мойка|Смеситель|Сифон",[null,null,null,null,null,null,4950,1750,0]],["Работы","Еврозапил · стык|Фрезеровка стыка|Распил · лист|Поклейка кромки · м|Вырез под варочную|Вырез под мойку|Паз LED · участок|Пазы ХДФ · корпус|Сборка и монтаж",[1600,0,500,0,0,0,0,0,0]],["Саморезы на одно крепление","Петля с планкой|Петля глухого угла|Планка алюминиевой рамки|Шариковые · пара|Роликовые · пара|Скрытые · пара|Комплект подъёмников|Навес|Фасад ящика 4×30",[4,4,2,12,6,12,8,4,4]],["Коэффициенты работ","Еврозапил|Фрезеровка стыка|Распил|Поклейка кромки|Вырез под варочную|Вырез под мойку|Паз LED|Пазы ХДФ|Сборка и монтаж",[null,null,null,null,null,null,null,null,null]]];
+const fields10=sections10.flatMap(([group,names,values],g)=>names.split("|").map((name,i)=>({group,g,name,base:values[i]})));
+function rate10(i){return s.book10?.[i]??fields10[i].base}
+function choice10(k,def=0){return s.options10?.[k]??def}
+function verify10(x){
+ for(let [key,limit] of [["book10",1e7],["qty10",1e5],["options10",10]]){
+ let o=x[key];if(o===undefined)continue;
+ if(!o||typeof o!=="object"||Array.isArray(o))throw Error("Прайс");
+ for(let [k,v] of Object.entries(o))if(!/^\d{1,3}$/.test(k)||+k>=126||!Number.isFinite(v)||v<0||v>limit||(key==="options10"&&(!Number.isInteger(v)||v>([1,6,2,2,1,1,1][k]??0))))throw Error("Ставка")
+ }
+}
+function estimate10(base){
+let {parts,q,cart,extra,top,racks}=base,lines=[],errors=[],auto={},manual=s.qty10||{},mods=layout(),count=k=>mods.filter(m=>m.k===k).length;
+let face=choice10(1,[1,0,5,6][s.ui.facemat??1]??0),guide=choice10(2,({1:2,2:0,3:1})[s.ui.type1]??0),edge=choice10(3,1);
+let selected=r=>cart.find(z=>z.role===r),fac=selected(1);
+if(fac){let g=catalog.find(c=>c[3]===fac.id)?.[2];face=({"Панели Люмерия":2,"Панели Маттелья":3,"Панели Эларисса":4,"МДФ плиты":0})[g]??face}
+let no=rate10(0),yes=rate10(1),custom=face<3?rate10(face+2):null,mult=custom==null?(s.led?yes:no):custom+(s.led?yes-no:0);
+if(mult<0)errors.push("Проверьте коэффициент кухни");
+function row(name,qty,rate,factor=mult,group="Комплектация"){
+ if(!qty)return;
+ if(rate==null)errors.push("Нет ставки · "+name);
+ lines.push({name,qty,rate,factor,group,cost:qty*(rate??0),sale:qty*(rate??0)*factor})
+}
+const amount=i=>manual[i]??auto[i]??0;
+const add=(i,n)=>auto[i]=(auto[i]||0)+n;
+const catGroups=new Set(cart.filter(z=>z.role<0&&z.qty>0).map(z=>catalog.find(c=>c[3]===z.id)?.[0]));
+let fk=rate10(7+2*face),fr=rate10(6+2*face);
+if(fac)row(fac.name,fac.qty,fac.rate,fk,"Фасады");
+else if(fr==null){
+ let p=cuts(parts,"Фасад",true);
+ if(!p)errors.push("Фасад больше листа");
+ row("ЛДСП фасад · лист 2800 × 2070",p?.count,selected(0)?.rate??rate10(20),fk,"Фасады")
+}else row(fields10[6+2*face].name,q[1],fr,fk,"Фасады");
+if(!selected(0))add(20,q[0]);
+if(!selected(2)){let p=cuts(parts,"ХДФ",true);if(!p)errors.push("ХДФ больше листа");add(21,p?.count||0)}
+if(!selected(10))add(22+edge,extra.edge);
+if(!selected(3))add(25,q[3]);
+let joints=top.rows.filter(x=>x.joint).length;
+if(joints&&!s.tie)add(27,joints);
+if(!selected(4))add(face===6?36:35,q[4]);
+if(!selected(6))add(42,q[6]);
+if(!catGroups.has(4)&&!catGroups.has(5))add(45+guide,q[5]);
+if(!catGroups.has(11))add(39,mods.filter(m=>m.up).length*2);
+if(!catGroups.has(10))add(40,parts.reduce((v,p)=>v+(/полка/i.test(p[1])?p[5]*4:0),0));
+if(!catGroups.has(12)&&extra.light){
+ add(71,Math.ceil(extra.light/5));add(72,Math.ceil(extra.light/2));add(73,Math.ceil(extra.light/2))
+}
+if(choice10(4)){add(90,count(3));add(91,count(3));add(93,count(4));add(94,count(5))}
+if(choice10(5)&&!catGroups.has(15)){add(96,count(2));add(97,count(2));add(98,count(2))}
+add(99,choice10(6)?joints:0);add(100,choice10(6)?0:joints);
+add(101,amount(20)+(selected(0)?.qty||0));add(102,extra.edge);add(103,count(3));add(104,count(2));add(107,1);
+add(61,(amount(35)+(selected(4)?.qty||0))*rate10(s.ui.type0===4?109:108)+amount(36)*rate10(110)+[45,46,47].reduce((n,j)=>n+amount(j)*rate10(111+j-45),0)+(amount(37)+cart.filter(z=>catalog.find(r=>r[3]===z.id)?.[0]===6).reduce((sum,z)=>sum+z.qty,0))*rate10(114)+amount(39)*rate10(115));
+add(67,q[5]*rate10(116));
+for(let i=20;i<=107;i++){
+ let f=fields10[i],rate=rate10(i);
+ if(i===20&&s.format!==0&&s.book10?.[20]==null)rate=base.prices[0];if(i===25&&rate==null)rate=base.prices[3];
+ row(f.name,amount(i),rate,i>=99?(rate10(i+18)??(i===101?1:mult)):mult,f.group)
+}
+for(let z of cart)if(z.role!==1)row(z.name,z.qty,z.rate,mult,"Каталог");
+for(let z of racks)row(z.name,z.qty,z.rate);
+row("Цоколь · м",amount(53)?0:q[7],s.p[7]);
+row("Доставка",1,rate10(5),1,"Доставка");
+let cost=lines.reduce((a,x)=>a+x.cost,0),before=lines.reduce((a,x)=>a+x.sale,0);
+let valid=base.geometryValid&&!errors.length;
+return {lines,auto,face,guide,edge,valid,errors,mult,cost,before:valid?before:null,total:valid?before*(1-s.discount/100):null,sawing:amount(101)*rate10(101)}
+}
+function compare10(a){
+let b=a.old10,c=a.new10,fmt=x=>x.valid?money(x.total):"Нет итога";
+return '<h3>Один проект · два расчёта</h3>'+notice10(c)+table([["Метод","Себестоимость","После скидки"],...[[b,"09"],[c,"10"]].map(([x,n])=>[n,x.valid?money(x.cost):"—",fmt(x)])])+(b.valid&&c.valid?"<p>Разница для клиента "+money(c.total-b.total)+"</p>":"")+
+btn("09 · прежний","mode10(0)",!choice10(0))+btn("10 · мастерская","mode10(1)",!!choice10(0))+wide("Ставки и коэффициенты","edit10()")+wide("Расшифровка · 10","detail10()")
+}
+function mode10(v){s.options10={...s.options10,0:v};refresh()}
+function edit10(){
+let a=calc().new10,sel=(k,n,list,def)=>'<label>'+n+'<select name="o'+k+'">'+list.map((v,j)=>'<option value="'+j+'" '+(choice10(k,def)===j?'selected':'')+'>'+v+'</option>').join("")+'</select></label>';
+let ix=0;
+let html='<form id="work10" onsubmit="save10(event)"><h2>Прайс мастерской · 10</h2><p>Демонстрационные цены. Пустое поле возвращает пример из подсказки. Ноль исключает расход. Количество слева от ставки задаётся вручную вместо автоматического. Очистите его для возврата к расчёту.</p>'+
+'<p>Выбранная плита фасада и связанные артикулы каталога считаются отдельно. Ручные добавления могут дублировать каталог. Столешница без ставки берёт цену заготовки из версии 09. Сборку и монтаж задайте одной суммой в работах, прежняя ставка сборки и монтажа здесь не используется.</p>'+
+sel(1,"Фасады",["МДФ","ЛДСП","Люмерия","Маттелья","Эларисса","Панель","Алюминий"],a.face)+sel(2,"Направляющие",["Шариковые","Роликовые","Скрытые"],a.guide)+sel(3,"Кромка",["0,4 мм","1 мм","2 мм"],a.edge)+sel(4,"Техника",["Не включать","По модулям"],0)+sel(5,"Мойка и смеситель",["Не включать","По модулям"],0)+sel(6,"Стык по длине",["Прямой","Еврозапил"],0)+
+'<p>Ставки сушилок задаются в общем прайсе. Распил и доставка по умолчанию без наценки. Прочие работы наследуют коэффициент кухни. Фасады считаются со своим коэффициентом.</p>'+
+'<label>Поиск по прайсу<input type="search" oninput="search10(this.value)"></label>'+
+sections10.map(([group,names],g)=>'<details '+(g===0?'open':'')+'><summary>'+group+'</summary>'+names.split('|').map(n=>{
+let i=ix++,f=fields10[i],quantity=i>=20&&i<=107;
+return '<div class="rate10"><span>'+n+'</span>'+(quantity?'<label>Кол-во<input name="q'+i+'" type="number" min="0" max="100000" step="any" value="'+(s.qty10?.[i]??"")+'" placeholder="'+(+(a.auto[i]||0).toFixed(3))+'"></label>':'<span></span>')+'<label>'+(g===8?'шт.':g===9||i<5||g===1&&i%2?'×':'₽')+'<input name="r'+i+'" type="number" min="0" max="10000000" step="any" value="'+(s.book10?.[i]??"")+'" placeholder="'+(f.base??(g===9?(i===119?"1":"Кухня"):"—"))+'"></label></div>'
+}).join("")+'</details>').join("")+'<footer style="position:sticky;bottom:0;background:white;padding:10px"><button class="on" type="submit">Сохранить и применить · 10</button></footer></form>';
+$("paper").innerHTML=html;$("modal").className="";if(!$("modal").open)$("modal").showModal();$("paper").scrollTop=0
+}
+function search10(q){for(let d of document.querySelectorAll("#work10 details")){
+ let found=false;for(let el of d.querySelectorAll(".rate10")){let ok=(d.querySelector("summary").textContent+" "+el.textContent).toLowerCase().includes(q.trim().toLowerCase());el.style.display=ok?"grid":"none";found||=ok}d.hidden=!found;d.open=found&&!!q
+}}
+function save10(e){
+e.preventDefault();let x={book10:{},qty10:{},options10:{0:1}};
+for(let [k,v] of new FormData(e.target))if(v!=="")x[{r:"book10",q:"qty10",o:"options10"}[k[0]]][k.slice(1)]=+v;
+verify10(x);Object.assign(s,x);go(11)
+}
+function notice10(a){
+return '<p style="background:#fff0d5;color:#764314;padding:12px;border-radius:9px">В 10 используются демо-ставки. Сборка и монтаж · '+money((a.auto[107]??0)*(s.qty10?.[107]??1)*rate10(107))+' вместо '+money(s.p[8]+s.install)+' в 09. Сверьте комплектацию до выдачи КП.</p>'}
+function bill10(a){
+return "<h2>Мастерская · 10</h2><p>Предварительный расчёт. Проверьте нормы крепежа, комплектацию, работы и цены.</p>"+notice10(a)+a.errors.map(x=>"<p>"+esc(x)+"</p>").join("")+table([["Позиция","Кол-во","Ставка","Затраты","×","Цена до скидки"],...a.lines.map(x=>[x.name,+x.qty.toFixed(3),x.rate??"—",x.rate==null?"—":money(x.cost),+x.factor.toFixed(4),x.rate==null?"—":money(x.sale)])])+(a.valid?"<h3>Себестоимость "+money(a.cost)+" · со скидкой "+s.discount+"% к оплате "+money(a.total)+"</h3>":"<p>Итог недоступен. Проверьте размеры и ставки.</p>")
+}
+function detail10(){$("paper").innerHTML=bill10(calc().new10)+btn("CSV","csv()")+btn("Печать / PDF","window.print()")+btn("Ставки","edit10()");$("modal").className="";if(!$("modal").open)$("modal").showModal()}
+
+const suppliers9=[["Листория","ЛДСП, МДФ и ХДФ"],["Кромвия","Кромка ПВХ и АБС"],["Фасадомир","Фасады МДФ, фрезеровка и покраска"],["Ходента","Петли, направляющие и подъёмные механизмы"],["Плитора","Столешницы и стеновые панели"],["Светолад","Ленты, профили и блоки питания"]];
+const logKey9="ki.11.requests";
+function history9(){try{return JSON.parse(localStorage[logKey9]||"[]").filter(x=>x&&typeof x.body==="string"&&typeof x.date==="string")}catch{return []}}
+function record9(mdf=false){
+let data=calc();if(!data.geometryValid)return notify5("Проверьте размеры проекта");
+let body=supplierText(),name=String(s.ui.supplier||"").trim();
+if(mdf){
+let ids=catalog.filter(r=>r[2]==="МДФ плиты").map(r=>r[3]);
+let rows=data.cart.filter(r=>ids.includes(r.id)&&r.qty>0);
+if(!rows.length)return notify5("Добавьте плиты МДФ в проект через каталог");
+body=[s.name,...rows.map(r=>r.name+" · "+r.qty+" "+r.unit)].join("\n");name="Листория"
+}
+if(!name)return notify5("Укажите поставщика");
+let d=new Date(),date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+try{localStorage[logKey9]=JSON.stringify([{date,name,body},...history9()])}catch{return alert("Журнал недоступен. Проверьте хранилище браузера")}
+month9=date.slice(0,7);go(1,"journal")
+}
+let month9="";
+function entries9(){return history9().filter(x=>x.date.startsWith(month9))}
+function csv9(rows,file){
+let safe=x=>'"'+String(x).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+saveFile(file,"\ufeff"+rows.map(row=>row.map(safe).join(";")).join("\r\n"))
+}
+function journal9(){
+let d=new Date(),now=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");month9 ||=now;
+let months=[...new Set([now,...history9().map(x=>x.date.slice(0,7))])].filter(x=>/^\d{4}-\d{2}$/.test(x)).sort().reverse(),rows=entries9();
+return wide("К закупке","go(1)")+"<p>Локальный журнал этого браузера. Заявки не отправляются.</p>"+months.map(m=>btn(m,"month9='"+m+"';refresh()",m===month9)).join("")+tag("Итого · "+rows.length)+[...new Set(rows.map(x=>x.name))].map(n=>"<p>"+esc(n)+" · "+rows.filter(x=>x.name===n).length+"</p>").join("")+rows.map(x=>'<details><summary>'+esc(x.date+" · "+x.name)+'</summary><pre style="white-space:pre-wrap">'+esc(x.body)+'</pre></details>').join("")+(rows.length?wide("Скопировать отчёт","copy5(entries9().map(x=>[x.date,x.name,x.body].join('\\n')).join('\\n\\n'))")+wide("Скачать CSV","csv9([['Дата','Поставщик','Ведомость'],...entries9().map(x=>[x.date,x.name,x.body])],'zakupka-'+month9+'.csv')"):"<p>За этот месяц заявок нет.</p>")
+}
+const brands9=["Ледория","Норветта","Холоденс","Инеолла","Северлин","Айсвена"];
+const fridge9=[false,true].map(built=>brands9.flatMap((brand,b)=>
+ (built?[875,1220,1450,1770,1935].map(h=>[540+b*2,h+b,545]):
+ [[480,840,525],[545,1440,580],[550,1600,600],[550,1820,595],[595,1770,620],[595,1880,650],[595,2000,655],[600,1810,625],[600,1900,660],[600,2020,645],[600,2060,675],[700,1890,680],[700,2010,690],[835,1790,710],[910,1810,720]].map(([w,h,d])=>[w,h+2*b,d+2*b]))
+ .map(([w,h,d],j)=>({brand,name:brand+" "+(built?"ДВ":"ДХ")+"-"+(101+100*b+j),w,h,d}))));
+const modes9=["Просто холодильник","Холодильник в проёме","Встроенный холодильник"];
+function frPanel(){
+return tag("Холодильник")+'<div class="row">'+modes9.map((v,k)=>btn(v,"s.ui.fridge="+k+";refresh()",(s.ui.fridge||0)===k)).join("")+'</div>'+
+'<form onsubmit="insert9(event)"><label>Марка<select id="brand9" onchange="filter9()"><option value="">Все марки</option>'+[...brands9].sort().map(n=>'<option>'+n+'</option>').join("")+'</select></label><label>Поиск по модели или размеру<input type="search" id="search9" oninput="filter9()"></label><label><span id="count9"></span><select id="model9" onchange="pick9()"></select></label>'+
+["Ширина","Высота","Глубина"].map((n,j)=>'<label>'+n+', мм<input id="dim9'+j+'" type="number" required min="'+[200,400,250][j]+'" max="'+[1400,3000,1200][j]+'" value="'+(s.ui.fridge===2?[540,1770,545]:[600,1900,660])[j]+'" oninput="$(\'model9\').value=\'\'"></label>').join("")+
+'<p>Демо-модели. Размеры прибора без упаковки. Для проёма и встройки добавьте боковые зазоры по паспорту. Корпус пенала рассчитывается отдельно.</p>'+
+(s.ui.fridge?'<label>Слева, мм<input id="left9" type="number" required min="0" max="400" value="0"></label><label>Справа, мм<input id="right9" type="number" required min="0" max="400" value="0"></label>':'')+
+'<button class="wide" type="submit">+ Вставить холодильник</button></form>'+s.m.map((m,j)=>m.k===5&&m.fr9?wide(esc(m.fr9.name)+" · "+m.fr9.w+" × "+m.fr9.h+" × "+m.fr9.d,"choose("+j+")"):"").join("")
+}
+function filter9(){
+let q=$("search9").value.toLowerCase().trim().split(/[ ×хx]+/),brand=$("brand9").value,n=0;
+$("model9").innerHTML='<option value="">Свои размеры</option>'+fridge9[+(s.ui.fridge===2)].map(({brand:b,name,w,h,d},i)=>{
+let title=name+" · "+w+" × "+h+" × "+d;
+if((brand&&b!==brand)||!q.every(v=>title.toLowerCase().includes(v)))return "";
+n++;return '<option value="'+i+'">'+title+'</option>'}).join("");
+$("count9").textContent="Модели · "+n
+}
+function pick9(){let m=fridge9[+(s.ui.fridge===2)][$("model9").value];if(m)[m.w,m.h,m.d].forEach((v,j)=>$("dim9"+j).value=v)}
+function insert9(e){
+e.preventDefault();let [w,h,d]=[0,1,2].map(j=>+$("dim9"+j).value),mode=s.ui.fridge||0,left=Number($("left9")?.value||0),right=Number($("right9")?.value||0),W=w+left+right;
+if(W>1400||s.m.length>=100)return alert("Максимум 1400 мм на модуль и 100 модулей.");
+let name=fridge9[+(mode===2)][$("model9").value]?.name||"Свои размеры";
+s.m.push({...unit(5,W,wall),fr9:{mode,name,w,h,d,left,right}});i=s.m.length-1;refresh()
+}
+const hf9={model:["Модель / артикул",""],ref:["Чертёж или страница",""],w:["Ширина выреза",560],d:["Глубина выреза",490],r:["Радиус",5],f:["От передней кромки",70],shift:["Смещение вправо (+) или влево (−)",0],gw:["Ширина стекла",590],gd:["Глубина стекла",520],below:["Корпус под столешницей",22],gap:["Зазор снизу",20],edge:["Минимум до края или стыка",45],th:["Минимальная толщина столешницы",28]};
+function hob9(m){return Object.fromEntries(Object.entries(hf9).map(([k,[n,v]])=>[k,m.hob9?.[k]??v]))}
+function maps9(){
+let plan=topPlan(),all=layout(),res=[];
+for(let row of plan.rows){
+let x=0;
+for(let j of row.ids){
+let m=all[j];
+if(m.k===3){
+let p=hob9(m),X=x+(m.w-p.w)/2+p.shift,Y=plan.depth-p.d-p.f,R=row.len-X-p.w,errors=[];
+if(Math.min(X,Y,R,p.f)<p.edge)errors.push("До края или стыка меньше "+p.edge+" мм");
+if(p.r*2>Math.min(p.w,p.d))errors.push("Слишком большой радиус");
+if(p.gw<p.w||p.gd<p.d)errors.push("Стекло меньше выреза");
+if(p.th>s.t)errors.push("Толщина меньше "+p.th+" мм");
+if(X<x+16||X+p.w>x+m.w-16)errors.push("Проверьте пересечение боковин 16 мм");
+if(p.below+p.gap>sizeOf(m).h)errors.push("Недостаточно высоты под прибором");
+if(p.gd>plan.depth||p.gw>m.w)errors.push("Стекло выходит за габариты секции");
+errors.push(...plan.errors);
+let sig=JSON.stringify([p,row.id,row.len,X,Y,s.t,m.w,m.a,sizeOf(m)]);
+res.push({j,p,row,X,Y,R,errors,sig,ok:!!p.model.trim()&&!!p.ref.trim()&&m.hob9?.sig===sig,depth:plan.depth})
+}
+x+=m.w
+}}
+for(let a of res)for(let b of res)if(a!==b&&a.row===b.row&&Math.max(a.X-b.X-b.p.w,b.X-a.X-a.p.w)<Math.max(a.p.edge,b.p.edge))a.errors.push("Проверьте соседний вырез №"+(b.j+1));
+return res
+}
+function sketch9({p,row,X,Y,R,depth,errors,ok,j}){
+return '<h3>№'+(j+1)+' · участок '+row.id+' · '+row.len+' × '+depth+'</h3><svg width="100%" viewBox="-4 -4 '+(row.len+8)+' '+(depth+8)+'"><rect width="'+row.len+'" height="'+depth+'" fill="#e2edea"/><rect x="'+X+'" y="'+Y+'" width="'+p.w+'" height="'+p.d+'" rx="'+p.r+'" fill="'+(errors.length?'#bc5246':'#266f65')+'"/></svg><p>Слева '+X+' · справа '+R+' · сзади '+Y+' · спереди '+p.f+' мм</p><b style="color:#aa402e">'+errors.join(" · ")+'</b><p>'+(ok?"Схема отмечена как сверенная":"Требуется сверка схемы")+'</p>'
+}
+function mount9(){
+let rows=maps9();
+return '<p>Накладная варочная панель. Все размеры в мм. Значения по умолчанию ориентировочные.</p>'+rows.map(a=>'<form onsubmit="apply9(event,'+a.j+')">'+sketch9(a)+Object.entries(hf9).map(([k,[n,v]])=>'<label>'+n+'<input name="'+k+'" '+(typeof v==="number"?'required type="number" min="'+(k==="shift"?-1500:["w","d","gw","gd","th"].includes(k)?1:0)+'" max="3000" step="0.5"':'maxlength="150"')+' value="'+esc(a.p[k])+'" oninput="this.form.elements.verify.checked=false"></label>').join("")+'<label><input type="checkbox" name="verify" '+(a.ok?'checked':'')+'> Сверил схему, опоры, зазоры и подключения</label><button class="wide" type="submit">Применить к модулю №'+(a.j+1)+'</button></form>').join("")+
+(!rows.length?"<p>Нет варочной панели на доступной заготовке.</p>":wide("Карта вырезов · печать / PDF","print9()"))+
+'<p>Карта по сохранённым параметрам. Мойки, выборки и монтаж заподлицо не учтены. Перед изготовлением сверьте с паспортом.</p>'+layout().filter(m=>[2,3,4,5].includes(m.k)).map(m=>wide("№"+(m.j+1)+" · "+types[m.k],"choose("+m.j+")")).join("")
+}
+function apply9(e,j){
+e.preventDefault();let form=e.target,p={};
+for(let [k,[n,v]] of Object.entries(hf9))p[k]=typeof v==="number"?Number(form.elements[k].value):form.elements[k].value.trim();
+if(form.elements.verify.checked&&(!p.model||!p.ref))return alert("Укажите модель и чертёж");
+s.m[j].hob9=p;if(form.elements.verify.checked)p.sig=maps9().find(a=>a.j===j)?.sig;refresh()
+}
+function print9(){
+$("paper").innerHTML="<h2>Варочные панели · предварительная карта</h2>"+maps9().map(a=>sketch9(a)+"<p>"+esc(a.p.model)+" · "+esc(a.p.ref)+" · "+a.p.w+" × "+a.p.d+" R"+a.p.r+" · под прибором "+a.p.below+" + "+a.p.gap+" мм</p>").join("")+"<p>Только для сверки. Вырезы под мойки не учтены.</p>"+btn("Печать / PDF","window.print()");$("modal").showModal()
+}
+
+
+function role8(r){
+ const [j,n,g]=r;
+ if(g==='ЛДСП'&&n.endsWith('×16 мм'))return 0;
+ if(j===0&&g==='ЛХДФ')return 2;
+ if(j===0&&n.endsWith('×18 мм')&&g!=='ЛДСП')return 1;
+ if(j===1&&g==='Столешницы')return 3;
+ if(j===3)return 4;
+ if(j===8&&g==='Ручки'&&!/gola|профиль/i.test(n))return 6;
+ if(g==='Кромка'&&r[5]==='м')return 10;
+ return -1
+}
+function checkCatalog(x){
+ for(const obj of [x.basket,x.customPrice]){
+ if(typeof obj!=='object'||Array.isArray(obj))throw Error();
+ for(const [id,v] of Object.entries(obj))if(!catalog.some(r=>r[3]===id)||!Number.isFinite(v)||v<0||v>1e7)throw Error()
+ }
+ let seen=new Set();
+ for(const r of catalog)if(x.basket[r[3]]!==undefined&&role8(r)>=0){
+ if(seen.has(role8(r)))throw Error();seen.add(role8(r))
+ }
+}
+function cartLines(q,e){
+ return catalog.filter(r=>s.basket[r[3]]!==undefined).map(r=>{
+ let role=role8(r),id=r[3],unit=r[5],qty=role===10?e.edge:role>=0?q[role]:s.basket[id];
+ return {role,id,qty,unit,name:r[1]+' · '+id,rate:s.customPrice[id]??r[4]}
+ })
+}
+function openCat(j=-1){
+ $('section8').innerHTML=['Все разделы · 552','В проекте',...groups8].map((n,i)=>'<option value="'+(i===0?-1:i===1?-2:i-2)+'">'+esc(n)+'</option>').join('');
+ $('section8').value=j;$('find8').value='';paint8();$('store8').showModal();$('store8').scrollTop=0
+}
+function change8(i,k,v){
+ let r=catalog[i],id=r[3],role=role8(r);
+ if(k===0){
+ if(s.basket[id]!==undefined)delete s.basket[id];
+ else{
+ if(role>=0)for(let b of catalog)if(role8(b)===role)delete s.basket[b[3]];
+ if(role===0)s.format=0;
+ if(role===3){s.stock=4100;s.limit=600;s.t=+r[1].match(/×(\d+) мм$/)[1]}
+ s.basket[id]=1
+ }
+ }else if(k===1&&v==='')delete s.customPrice[id];
+ else if(Number.isFinite(+v)&&+v>=0&&+v<=1e7)(k===1?s.customPrice:s.basket)[id]=Math.round(+v*100)/100;
+ refresh();paint8()
+}
+function paint8(){
+ const a=calc(),j=+$('section8').value,words=$('find8').value.toLowerCase().trim().split(/\s+/);
+ let cards=[];
+ catalog.forEach((r,i)=>{
+ const [cat,n,g,id,p,u]=r,z=a.cart.find(x=>x.id===id),role=role8(r);
+ if((j===-2&&!z)||(j>=0&&cat!==j)||!words.every(w=>r.join(' ').toLowerCase().includes(w)))return;
+ const action=role===0?'Корпус 16 мм · формат 2750×1830':role===1?'Фасады · целые листы':role===2?'Задники · целые листы':role===3?'Столешница · применить размеры':role===4?'Петли':role===6?'Ручки':role===10?'Кромка':'Добавить отдельно';
+ cards.push('<article><small>'+esc(g)+' · '+esc(id)+'</small><b>'+esc(n)+'</b><small>Демо '+money(p)+' / '+u+'</small><div class="grid8"><label>Своя цена, ₽<input type="number" min="0" step=".01" placeholder="'+p+'" value="'+(s.customPrice[id]??'')+'" onchange="change8('+i+',1,this.value)"></label>'+
+ (z&&role<0?'<label>Количество, '+u+'<input type="number" min="0" step=".01" value="'+z.qty+'" onchange="change8('+i+',2,this.value)"></label>':'<small>'+action+'</small>')+'</div>'+
+ btn(z?'Убрать':role>=0?'Применить':'Добавить','change8('+i+',0)',!!z)+(z?' '+z.qty+' '+u+' · '+money(z.qty*z.rate):'')+'</article>')
+ });
+ $('sum8').textContent='Найдено '+cards.length+' · в проекте '+a.cart.length+' · себестоимость '+(a.valid?money(a.cost):a.missing.join(', ')||'проверьте размеры');
+ $('items8').innerHTML=cards.join('')||'<p>Нет позиций</p>'
+}
+function export8(only=false){
+ const a=calc(),rows=[['Раздел','Название','Группа','Артикул','Цена демо','Ед.','Цена проекта','Количество','Сумма']];
+ for(const [j,n,g,id,p,u] of catalog){
+ const z=a.cart.find(x=>x.id===id);
+ if(!only||z)rows.push([groups8[j],n,g,id,p,u,s.customPrice[id]??p,z?.qty??'',z?(z.qty*z.rate).toFixed(2):''])
+ }
+ saveFile(only?'selection.csv':'catalog552.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n'))
+}
+
+    const $ = (id) => document.getElementById(id),
+      types = [
+        "Шкаф",
+        "Ящики",
+        "Мойка",
+        "Варочная + духовка",
+        "Посудомойка",
+        "Холодильник",
+        "Пенал",
+        "Стеллаж",
+      ],
+      walls = ["Основная", "Слева", "Справа", "Остров"],
+      rates = [
+        "ЛДСП, м²",
+        "Фасад, м²",
+        "ХДФ, м²",
+        "Столешница, м²",
+        "Петля, шт.",
+        "Направляющие, пара",
+        "Ручка, шт.",
+        "Цоколь, м",
+        "Сборка, ₽",
+        "Доставка, ₽",
+        "Наценка, %",
+      ];
+    const formats=[[2750,1830],[2800,2070],[2440,1830],[3500,1750]];
+    const settings={sku0:"",sku1:"",sku2:"",edgeRate:0,lightRate:0,wall0:0,wall1:0,wall2:0,corner1:50,corner2:50,islandGap:950,islandShift:0,format:0,trim:0,kerf:4,grain:false,discount:0,sawFee:0,install:0,client:"",orderNo:"",stage:0};
+    const stages=["Замер","Договор","Производство","Установка","Сдан"];
+    function init(x){ x.basket??={};x.customPrice??={};
+      if(!x.ui||typeof x.ui!=="object"||Array.isArray(x.ui))x.ui={};
+      for(let [k,v] of Object.entries(settings))x[k]??=v;
+      return x;
+    }
+    function checkNew(x){
+      init(x);
+      function range(o,k,min,max){if(o[k]!==undefined&&(!Number.isInteger(o[k])||o[k]<min||o[k]>max))throw Error(k)}
+      for(let [k,v] of Object.entries(settings)){
+        if(typeof x[k]!==typeof v)throw Error(k);
+        if(typeof v==="number")range(x,k,k==="islandShift"?-10000:0,({format:3,stage:4,trim:100,kerf:15,discount:100,lightRate:1e7,edgeRate:1e7,install:1e7,sawFee:1e7})[k]??30000)
+      }
+      if(x.edges!==undefined&&(!x.edges||typeof x.edges!=="object"||Object.values(x.edges).some(v=>!Number.isInteger(v)||v<0||v>15)))throw Error();
+      for(let j of [1,2])range(x,"rack"+j,0,1e7);for(let k of ["mult0","mult1"])if(x[k]!==undefined&&(!Number.isFinite(x[k])||x[k]<0||x[k]>100))throw Error();for(let j=1;j<4;j++)range(x,"rate"+j,0,1e7);
+      for(const m of x.m){
+        for(let [k,a,b] of [["deep",350,900],["height",500,1100],["mount11",0,4],["upWidth",150,6000],["dry",0,2],["gapMode",0,3],["upDepth",200,600],["upHeight",300,1300],["upShelves",0,8],["minW",0,1500],["maxW",0,1500],["minD",0,1000],["vent",0,400],["support",0,1000]])range(m,k,a,b);
+        if(m.fr9){let f=m.fr9;if(typeof f.name!=="string"||!["mode","w","d","h","left","right"].every(k=>Number.isInteger(f[k])) )throw Error();
+for(let [k,l,r] of [["mode",0,2],["w",200,1400],["d",250,1200],["h",400,3000],["left",0,400],["right",0,400]])range(f,k,l,r)}
+if(m.hob9)for(let [k,[label,v]] of Object.entries(hf9)){
+let t=m.hob9[k];if(typeof v==="string"?typeof t!=="string":!Number.isFinite(t)||t>3000||t<(k==="shift"?-1500:["w","d","gw","gd","th"].includes(k)?1:0))throw Error()}
+if(m.model!==undefined&&typeof m.model!=="string")throw Error();
+      }
+      return x;
+    }
+    function widthUp(m){
+      let limit=m.w;
+      if(m.upWidth>m.w){
+        for(let b of layout().filter(b=>b.a===m.a&&b.o>m.o)){
+          if(b.up||b.high)break;
+          limit+=b.w
+        }
+      }
+      return Math.min(limit,m.upWidth||m.w)
+    }
+    function shelfUp(m){return m.dry?0:m.upShelves??2}
+    function sizeOf(m){
+      const tall=[5,6].includes(m.k);return {d:m.k===5&&m.fr9?m.fr9.d:m.deep??s.d,h:tall?s.h:m.height??s.h,v:tall?s.v:m.gapMode?Math.max(1,s.h+s.g+s.v-(m.height??s.h)-[0,0,650,750][m.gapMode]):m.upHeight??s.v,r:m.upDepth??s.r};
+    }
+    function rowDepth(){return Math.max(0,...s.m.filter(m=>![5,6].includes(m.k)).map(m=>m.deep??s.d))||s.d}
+    function override(m,k,label,base,min,max){
+      return input(label,m,k,min,max).replace('value="undefined"','value="'+base+'"')
+    }
+    function individual(m){
+      let tall=[5,6].includes(m.k);
+      return '<details id="custom"><summary>Размеры модуля · мм</summary>'+
+        override(m,"deep","Глубина корпуса",s.d,350,900)+
+        (tall?"":override(m,"height","Высота корпуса",s.h,500,1100))+
+        (m.u&&!tall&&m.a!==3?override(m,"upHeight","Высота верха",s.v,300,1300)+override(m,"upDepth","Глубина верха",s.r,200,600)+override(m,"upShelves","Полки верха",2,0,8):"")+
+        '<p>Верх выровнен по верхней линии, низ стоит на общем цоколе. Глубину столешницы задаёт самый глубокий нижний корпус.</p>'+
+        btn("Вернуть общие размеры","for(let k of ['deep','height','upHeight','upDepth','upShelves'])delete s.m[i][k];refresh()")+"</details>"+
+        (m.k===3?'<details id="oven"><summary>Духовка · монтажная схема</summary><p>Только по паспорту модели. Ноль означает, что значение не задано.</p>'+
+        input("Модель",m,"model",0,0,"text").replace('value="undefined"','value=""')+
+        [["minW","Мин. ширина ниши",1500],["maxW","Макс. ширина ниши",1500],["minD","Мин. глубина",1000],["support","Глубина опоры",1000],["vent","Требуемый канал",400]].map(([k,n,b])=>override(m,k,n,0,0,b)).join("")+
+        "<p>Проём "+(m.w-32)+" мм. "+(m.support?"За опорой "+(sizeOf(m).d-m.support)+" мм.":"")+"</p>"+btn("Проверить","report(6)")+"</details>":"");
+    }
+    function span(a){return s.m.reduce((v,m)=>v+(m.a===a?m.w:0),0)}
+    function setback(a){return span(0)?Math.max(topSize().depth,...s.m.filter(m=>!m.a).map(m=>sizeOf(m).d+18))+s["corner"+a]:0}
+    function used(a){return span(a)+(a&&span(a)?setback(a):0)}
+    function room(){
+      return "<h2>Помещение · мм</h2><p>Ноль отключает ограничение длины. Боковые ряды начинаются за основной линией и зазором.</p>"+
+      [0,1,2].map(a=>"<h3>"+walls[a]+" · занято "+used(a)+" мм</h3>"+input("Длина стены",s,"wall"+a,0,30000)+(a?input("Зазор в углу",s,"corner"+a,0,3000):"")+
+      (s["wall"+a]?"<b>"+(s["wall"+a]>=used(a)?"Свободно "+(s["wall"+a]-used(a)):"Не хватает "+(used(a)-s["wall"+a]))+" мм</b>":"")).join("")+
+      "<h3>Остров</h3>"+input("Проход до острова",s,"islandGap",0,10000)+input("Сдвиг от центра",s,"islandShift",-10000,10000)+btn("План сверху","mode=2;refresh()")+btn("Проверить","report(6)");
+    }
+    function tech(){
+      let issues=[];
+      function add(level,j,text){issues.push({level,j,text})}
+      for(let a of [0,1,2]){
+        let limit=s["wall"+a];
+        if(limit&&used(a)>limit)add(0,s.m.findIndex(m=>m.a===a),walls[a]+" · превышение на "+(used(a)-limit)+" мм");
+        if(a&&span(a)&&span(0))add(2,s.m.findIndex(m=>m.a===a),walls[a]+" · проверьте угол, доборы и ход дверей. Зазор "+s["corner"+a]+" мм");
+      }
+      for(let m of layout()){
+        let {d,h,v,r}=sizeOf(m),j=m.j,issue=(level,t)=>add(level,j,"№"+(j+1)+" · "+t);
+        if(m.up&&s.h+s.g+s.v-v-h<0)issue(0,"верх пересекает столешницу");
+        if(m.up&&r>d)issue(2,"верх глубже низа");
+        if(!m.high&&h!==s.h)issue(1,"перепад столешницы "+(h-s.h)+" мм. Проверьте торец и примыкание");
+        if(!m.high&&d<rowDepth())issue(2,"дополнительный передний свес "+(rowDepth()-d)+" мм");
+        if(m.k===3){
+          if((m.minW&&m.w-32<m.minW)||(m.maxW&&m.w-32>m.maxW))issue(0,"ширина ниши "+(m.w-32)+" мм вне заданного диапазона");
+          if(m.minD&&d<m.minD)issue(0,"для техники не хватает "+(m.minD-d)+" мм глубины");
+          if(m.support&&(d-m.support<(m.vent||0)))issue(0,"за опорой "+(d-m.support)+" мм, требуется "+(m.vent||0)+" мм");
+          if(!m.model||!m.minW||!m.maxW||!m.minD||!m.support||!m.vent)issue(1,"не все данные духовки заполнены");
+          issue(2,"сверьте высоту проёма, опору, подключения и вентиляцию по паспорту");
+        }
+      }
+      for(let a of maps9()){
+for(let text of a.errors)issues.push({mount:true,j:a.j,level:0,text:"№"+(a.j+1)+" · "+text+" · задний остаток "+a.Y+" мм"});
+if(!a.ok)issues.push({mount:true,j:a.j,level:1,text:"№"+(a.j+1)+" · сверьте монтажную схему варочной панели"})
+}
+for(let m of layout())if(m.k===5&&m.fr9){
+if(m.w<m.fr9.w+m.fr9.left+m.fr9.right)add(0,m.j,"№"+(m.j+1)+" · недостаточно ширины для прибора и зазоров");
+add(2,m.j,"№"+(m.j+1)+" · "+m.fr9.name+" · проверьте вентиляцию, высоту и открывание дверей")}
+return issues;
+    }
+    function checks(data){
+      let list=tech();
+      return ["Исправить","Требует подтверждения","Проверить вручную"].map((n,k)=>{
+        let group=list.filter(x=>x.level===k);
+        return '<h3 style="color:'+["#a53024","#915307","#28584e"][k]+'">'+n+" · "+group.length+"</h3>"+group.map(x=>"<p>"+esc(x.text)+" "+btn("Открыть",x.mount?"go(13,\'mount\')":"modal.close();choose("+x.j+");if($('oven'))$('oven').open=true;else $('custom').open=true")+"</p>").join("");
+      }).join("")+"<h3>Дополнительные замечания</h3>"+[...new Set(data.warnings)].map(n=>"<p>"+esc(n)+"</p>").join("");
+    }
+    function rateKey(j){return j?"rate"+j:"sheetPrice"}
+    function sheetRate(j){return s[rateKey(j)]??Math.round(s.p[0]*formats[j][0]*formats[j][1]/1e6)}
+    function compare(){
+      const {parts}=calc();
+      const rows=formats.map(([L,B],j)=>{
+        let plan=cuts(parts,"ЛДСП",true,j),price=sheetRate(j);
+        return {j,L,B,plan,price,cost:plan?plan.count*(price+s.sawFee):Infinity}
+      }).sort((a,b)=>a.cost-b.cost);
+      return "<h2>Раскрой ЛДСП</h2><p>Только целые листы. Сравнение учитывает распил за лист. Без своей цены действует тестовая ставка за м².</p>"+
+      input("Пропил, мм",s,"kerf",0,15)+input("Подрезка с каждой стороны, мм",s,"trim",0,100)+input("Без поворота · первая сторона вдоль листа",s,"grain",0,1,"checkbox")+
+      input("Распил, ₽/лист",s,"sawFee",0,1e7)+rows.map(({j,L,B,plan,price,cost})=>'<section class="offer">'+btn(L+" × "+B,"s.format="+j+";refresh()",s.format===j)+
+        "<strong>"+(plan?plan.count+" шт. · "+money(cost):"Не помещается")+"</strong>"+override(s,rateKey(j),"₽ за лист"+(s[rateKey(j)]===undefined?" · тест":""),price,0,1e7)+"</section>").join("")+btn("Карты раскроя","navTo(9)");
+    }
+
+    const unit = (k, w, a = 0) => ({
+      k,
+      w,
+      a,
+      n: k === 1 ? 3 : 2,
+      u: a !== 3 && k < 5,
+    });
+    function sample() {
+      return {...settings,
+        name: "Кухня 01",
+        m: [
+          unit(5, 600),
+          unit(2, 800),
+          unit(4, 600),
+          unit(1, 800),
+          unit(3, 600),
+          unit(0, 600),
+        ],
+        rear:0,front:22,limit:0,stock:3050,
+        h: 760,
+        d: 560,
+        b: 100,
+        t: 40,
+        g: 600,
+        v: 720,
+        r: 320,
+        l: 0,
+        led: true,
+        handle: true,
+        c: ["#647869", "#e9dec9", "#d2b38d", "#faf6ee"],
+        p: [1700, 6200, 480, 5900, 390, 2200, 430, 1250, 22000, 6000, 35],
+      };
+    }
+    function demo(second=false){
+      const x=sample();
+      x.name=second?"Ряд 3400":"Ряд 4000";
+      x.m=[unit(0,600),unit(1,600),...(second?[]:[unit(3,600)]),unit(0,800),unit(2,800),unit(6,600)];
+      x.m.at(-1).n=5;
+      x.m.at(-1).face="#e5e5db";
+      Object.assign(x,{h:762,d:460,b:100,t:38,v:900,r:340,rear:100,front:24,limit:600,stock:4100});
+      x.c=["#545958","#545958","#eee7d9","#bdb5ac"];
+      return x;
+    }
+    function topSize(){
+      const fixed=rowDepth()+18+s.front;
+      const rear=s.limit ? Math.max(0,Math.min(s.rear,s.limit-fixed)) : s.rear;
+      return {rear,depth:fixed+rear,invalid:s.limit>0 && fixed>s.limit};
+    }
+    function runs(){
+      let list=[];
+      walls.forEach((name,a)=>{
+        let len=0,prevH;
+        function finish(){if(len)list.push({name,len});len=0}
+        for(let m of layout().filter(m=>m.a===a)){
+          if(m.high||prevH!==sizeOf(m).h)finish();if(!m.high)len+=m.w;prevH=sizeOf(m).h;
+        }
+        finish();
+      });
+      return list;
+    }
+    function topInfo(){
+      const {rear,depth,invalid}=topSize();
+      return "<h3>Столешница · "+depth+" мм</h3><p>"+rear+" сзади + "+rowDepth()+" корпус + 18 фасад + "+s.front+" спереди</p>"+
+      (invalid?"<b>Не помещается по глубине. Измените корпус или заготовку.</b>":rear<s.rear?"<b>Задний свес уменьшен до "+rear+" мм.</b>":"")+
+      runs().map(({name,len})=>"<p>"+name+" · "+len+" × "+depth+" мм · "+(len>s.stock?"нужен стык":"по длине помещается в "+s.stock+" мм")+"</p>").join("")+
+      "<p>Размеры до припусков. Стоимость по заготовкам. Схема стыков предварительная.</p>";
+    }
+    let s = demo(),
+      i = 1,
+      tab = -1,
+      mode = 1,
+      openDoors = false,
+      dims = true,
+      historyList = [],
+      key = "ki.kitchen.v11",
+      last;
+    function validate(x) {
+      if (
+        !x ||
+        typeof x.name != "string" ||
+        !Array.isArray(x.m) ||
+        !x.m.length ||
+        x.m.length > 100 ||
+        !Array.isArray(x.p) ||
+        x.p.length !== 11 ||
+        !x.p.every((v) => Number.isFinite(v) && v >= 0 && v <= 1e7) ||
+        !Array.isArray(x.c) ||
+        x.c.length !== 4 ||
+        !x.c.every((c) => /^#[\da-f]{6}$/i.test(c))
+      )
+        throw Error();
+      for(let [k,v] of Object.entries({rear:0,front:22,limit:0,stock:3050})) x[k]??=v;
+      for (let [k, min, max] of fields)
+        if (!Number.isInteger(x[k]) || x[k] < min || x[k] > max) throw Error();
+      for (let m of x.m)
+        if (
+          ![m.k, m.a, m.w, m.n].every(Number.isInteger) ||
+          !types[m.k] || (m.face!==undefined && (typeof m.face!=="string" || !/^#[a-f0-9]{6}$/i.test(m.face))) ||
+          !walls[m.a] ||
+          m.w < 200 ||
+          m.w > 1400 ||
+          m.n < 0 ||
+          m.n > 8
+        )
+          throw Error();
+      for(let k of ["sheetPrice","topPrice"])if(x[k]!==undefined&&(!Number.isInteger(x[k])||x[k]<0||x[k]>1e7))throw Error();
+      init(x);verify10(x);checkCatalog(x);return checkNew(x);
+    }
+    const fields = [
+      ["h", 500, 1100, "Высота короба"],
+      ["d", 350, 900, "Глубина низа"],
+      ["b", 50, 250, "Цоколь"],
+      ["t", 12, 100, "Столешница"],
+      ["g", 350, 1100, "До верхних"],
+      ["v", 300, 1300, "Высота верхних"],
+      ["r", 200, 600, "Глубина верхних"],
+      ["l", 0, 700, "Антресоль"],
+      ["rear",0,350,"Свес сзади"],
+      ["front",0,350,"Свес спереди"],
+      ["limit",0,1600,"Глубина плиты (0 — авто)"],
+      ["stock",500,6000,"Длина плиты"],
+    ];
+    try {
+      s = validate(JSON.parse(localStorage[key]||localStorage["ki.kitchen.v9"]||localStorage["ki.kitchen.v8"]||localStorage["ki.kitchen.v5"]||localStorage["ki.kitchen.v4"]));
+    } catch {}
+    const esc = (v) =>
+        String(v)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll('"', "&quot;"),
+      money = (n) => Math.round(n).toLocaleString("ru") + " ₽";
+    const btn = (n, a, on = false) =>
+      '<button class="' +
+      (on ? "on" : "") +
+      '" onclick="' +
+      a +
+      '">' +
+      n +
+      "</button>";
+    function input(label, obj, k, min, max, type = "number") {
+      let v = obj[k],
+        path =
+          obj === s
+            ? "s"
+            : obj === s.p
+              ? "s.p"
+              : obj === s.c
+                ? "s.c"
+                : "s.m[i]";
+      return (
+        "<label>" +
+        label +
+        '<input type="' +
+        type +
+        '" value="' +
+        esc(v) +
+        '" min="' +
+        min +
+        '" max="' +
+        max +
+        '" ' +
+        (type === "checkbox" && v ? "checked" : "") +
+        ' onchange="' +
+        path +
+        "[" +
+        JSON.stringify(k).replaceAll('"', "&quot;") +
+        "]=" +
+        (type === "number"
+          ? "Math.min(" +
+            max +
+            ",Math.max(" +
+            min +
+            ",Math.round(+this.value)))"
+          : type === "checkbox"
+            ? "this.checked"
+            : "this.value") +
+        ';refresh()"></label>'
+      );
+    }
+    function select(label, k, arr) {
+      return (
+        "<label>" +
+        label +
+        '<select onchange="s.m[i].' +
+        k +
+        '=+this.value;refresh()">' +
+        arr
+          .map(
+            (v, j) =>
+              '<option value="' +
+              j +
+              '" ' +
+              (s.m[i][k] === j ? "selected" : "") +
+              ">" +
+              v +
+              "</option>",
+          )
+          .join("") +
+        "</select></label>"
+      );
+    }
+    function add(k, a = s.m[i].a) {
+      if (s.m.length >= 100) return;
+      s.m.push(unit(k, 600, a));
+      i = s.m.length - 1;
+      tab = 0;
+      refresh();
+    }
+    function move(d) {
+      let j = i + d;
+      while (s.m[j] && s.m[j].a !== s.m[i].a) j += d;
+      if (s.m[j]) {
+        [s.m[j], s.m[i]] = [s.m[i], s.m[j]];
+        i = j;
+        refresh();
+      }
+    }
+    function choose(j) {
+      i = j;
+      wall=s.m[j].a;tab = 0;
+      refresh();
+    }
+    function undo() {
+      if (historyList.length) {
+        s = JSON.parse(historyList.pop());
+        last = JSON.stringify(s);
+        refresh();
+      }
+    }
+    const paths=[
+    "M2 7h7l2 2h11v12H2zM2 7V4h7l2 3",
+    "M2 17V5h12v12H8m6-9h4l4 5v4h-2M2 17h2m12 0h-2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+    "M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h5",
+    "M13 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0m0 0h9m-3-3v6M8 11v2",
+    "M4 2h16v20H4zM8 6h8v12H8z",
+    "M3 2h18v20H3zM3 9h18M3 15h18",
+    "M2 7h5l2-3h6l2 3h5v14H2zM16 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
+    "M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",
+    "M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13",
+    "M3 3h18v18H3zM3 13h18M12 3v18M16 13v8",
+    "M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6",
+    "M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+    "M2 10h20v11H2zM12 10v11M8 14v2m8-2v2M9 5h6m-3-3v6",
+    "M5 2h14v20H5zM5 10h14M8 6v1m0 6v3",
+    "M2 6h20v6H2zM5 12v7m14-7v7M9 6v6m6-6v6",
+    "M3 3h6v12h12v6H3zM9 15v6m6-6v6",
+    "M2 4h20v14H2zM12 4v14M8 12v2m8-2v2",
+    "M3 3h13v18H3zM12 11v2M16 4l5 2v12l-5 2",
+    "M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5m-10 5v10",
+    "M2 6v12m20-12v12M5 12h14m-11-3-3 3 3 3m8-6 3 3-3 3",
+    "M3 21l1-5L17 3l4 4L8 20zM14 6l4 4M4 16l4 4",
+    "M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"];
+    const icon=n=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>';
+    const names=["Проект","Закупка","Заказ","Фурнитура","Фасад","Корпус","Вид","Материалы","Детали","Раскрой","Технолог","Цена клиента","Модули","Техника","Остров","Угол","Верхние","Открыть","3D","Размеры","Чертежи","Экран"];
+    const group=["Петли","Направляющие","Ручка","Подъёмные механизмы","Вытяжки","Столешница","Свет"];
+    let screenId=-1,subId="",wall=0,corner=1,filterStage=-1,matPage=0,cutPage=0,cutSheet=0,cutTool="",previousPanel="",flash="";
+    const tag=n=>'<div class="kicker">'+n+'</div>',wide=(n,act)=>'<button class="wide" onclick="'+act+'">'+n+'<span>›</span></button>', metric=(n,v)=>'<div class="metric"><span>'+n+'</span><strong>'+v+'</strong></div>';
+    const blank=n=>'<p class="disabled">'+n+' · пока пусто</p>';
+    function go(n,sub=""){
+      if(n===12&&sub==="unit")wall=s.m[i].a;
+      if($("modal").open)$("modal").close();
+      screenId=n;subId=sub;tab=-1;flash="";refresh()
+    }
+    function navTo(n){
+      if(n===8){report(4);$("modal").className="full5";return}
+      if(n===9){cutTool="";cutSheet=0;cutPage=0;showCut();return}
+      if(n===21)return focusMode();
+      if(n===17){openDoors=!openDoors;if(mode===2)mode=1;return go(-1)}
+      if(n===18){mode=mode===0?1:0;return go(-1)}
+      if(n===19){dims=!dims;return go(-1)}
+      go(screenId===n&&!subId?-1:n)
+    }
+    function focusMode(){document.body.classList.toggle("focus");go(-1);requestAnimationFrame(draw)}
+    function sub(n){go(screenId,n)}
+    function back5(){
+      if(screenId===20&&["templates","photo"].includes(subId))return sub("editor");
+      if(screenId===20&&subId==="holes")return sub("drill");
+      if(screenId===3&&subId==="catalog")return sub("Столешница");
+      if(screenId===16&&subId==="hdf")return sub("upper");
+      sub("")
+    }
+    const jump=(n,id)=>wide(n,"sub('"+id+"')");
+    function choice(k,list,def=0){
+      return '<div class="row">'+list.map((n,j)=>btn(n,"s.ui."+k+"="+j+";refresh()",(s.ui[k]??def)===j)).join("")+"</div>"
+    }
+    function draft(k,n,ph="мм"){
+      return '<label>'+n+'<input placeholder="'+ph+'" value="'+esc(s.ui[k]??"")+'" onchange="s.ui.'+k+'=this.value;refresh()"></label>'
+    }
+    const memo='<p class="memo">Параметры для комплектации сохраняются в проекте. На расчёт и геометрию пока не влияют.</p>';
+    function rail(){
+      const item=j=>btn(icon(j)+(j===17&&openDoors?"Закрыть":j===18&&!mode?"2D":names[j]),"navTo("+j+")",j===screenId||j===17&&openDoors||j===18&&!mode||j===19&&dims);
+      $("bar").innerHTML='<div class="brand"><i>'+icon(18)+'</i><div>Кухонная история<em>КОНСТРУКТОР · 11</em></div></div>'+[0,1,2].map(item).join("");
+      $("leftRail").innerHTML=[3,4,5,6,7,8,9,10,11].map(item).join("");
+      $("rightRail").innerHTML=[12,13,14,15,16].map(item).join("")+"<hr>"+[17,18,19,20,21].map(item).join("");
+    }
+    function paintMenu(){
+      if(tab>=0){screenId=[12,12,4,3,6,7,2,3][tab]??-1;subId=["unit","dimensions","","Столешница","room","formats","",""][tab]||"";tab=-1}
+      rail();
+      const panel=$("panel");panel.hidden=screenId<0;
+      if(panel.hidden){previousPanel="";return}
+      panel.className=screenId>=3&&screenId<=11?"left":"";
+      const key=screenId+"|"+subId,scroll=previousPanel===key?panel.scrollTop:0;
+      const opened=previousPanel===key?[...$("edit").querySelectorAll("details[open]")].map(x=>x.id):[];
+      previousPanel=key;
+      let [title,main,info=""]=pane(screenId,subId,calc());if([1,3,4,5,7,11].includes(screenId))main=wide("Каталог · 552 позиции","openCat("+({4:0,5:0}[screenId]??-1)+")")+main;
+      $("panelTitle").innerHTML=(subId?'<button aria-label="Назад" onclick="back5()">‹</button>':"")+'<div style="flex:1">'+title+'<small>'+info+'</small></div><button aria-label="Закрыть панель" onclick="go(-1)">×</button>';
+      $("edit").innerHTML=main+(flash?"<p>"+esc(flash)+"</p>":"");
+      if($("model9"))filter9();opened.forEach(k=>{if(k&&$(k))$(k).open=true});panel.scrollTop=scroll;
+    }
+    function wallButtons(){
+      return tag("На какую стену добавить")+'<div class="row">'+["Стена 1","Стена 2","Стена 3","Остров"].map((n,j)=>btn(n,"wall="+j+";refresh()",wall===j)).join("")+"</div><p>"+walls[wall]+"</p>"
+    }
+    function put(k,w,a=wall,kind=""){
+      if(s.m.length>=100)return;
+      let m=unit(k,w,a);m.kind=kind;s.m.push(m);i=s.m.length-1;wall=a;refresh()
+    }
+    const kindName=m=>["Угловой","Бутылочница"].includes(m.kind)&&m.k===0?m.kind:types[m.k];
+    function listing(a,upper=false){
+      let mods=layout().filter(m=>m.a===a&&(!upper||(!m.high&&a!==3)));
+      if(!mods.length)return "";
+      return tag(a===3?"Остров":"Стена "+(a+1)+", от угла")+mods.map(({j,w,up})=>'<div class="item">'+btn((j+1)+" · "+kindName(s.m[j])+"<small>"+(upper&&up?widthUp(layout()[j]):w)+" мм</small>","choose("+j+")",i===j)+(upper?btn("Размер","i="+j+";go(16,'upper')")+btn(up?"Убрать":"Добавить","s.m["+j+"].u="+!up+";refresh()"):btn("‹","i="+j+";move(-1)")+btn("›","i="+j+";move(1)")+btn("⇄","i="+j+";go(12,'transfer')")+btn("×","if(s.m.length>1){s.m.splice("+j+",1);refresh()}"))+"</div>").join("")
+    }
+    function card(n,k,w,ic=16,kind=""){
+      return btn(icon(ic)+n+"<small>"+w+" мм</small>","put("+k+","+w+",wall,'"+kind+"')")
+    }
+    function shades(j){
+      return '<div class="swatches">'+["#faf9f5","#e6e0d5","#b1b2ae","#45484a","#c8a373","#93623d","#643f30","#80877e","#476355","#233b54"].map(c=>'<button aria-label="'+c+'" style="background:'+c+'" class="'+(s.c[j]===c?"on":"")+'" onclick="s.c['+j+']=\''+c+'\';refresh()"></button>').join("")+'</div>'+input("Свой цвет",s.c,j,0,0,"color")
+    }
+    function hd(key){return tag("Задняя стенка ХДФ 3 мм")+choice(key,key==="back"?["Прежняя","В паз","Прибить","Из остатков"]:["Как у кухни","Прежняя","В паз","Прибить","Из остатков"])+jump("Остатки ХДФ","hdf")}
+    function supplierText(){
+      let a=calc();
+      if(!a.geometryValid)return "Проверьте размеры проекта";
+      if(choice10(0))return [s.name,...a.new10.lines.filter(z=>!["Работы","Доставка"].includes(z.group)).map(z=>z.name+" · "+ +z.qty.toFixed(3))].join("\n");return [s.name,...a.racks.map(x=>x.name+" · "+x.qty+" шт."),...a.cart.map(z=>z.name+" · "+z.qty+" "+z.unit),...a.q.slice(0,8).map((q,j)=>a.cart.some(z=>z.role===j)?"":[j===0?"ЛДСП "+formats[s.format].join("×")+", лист":j===3?"Столешница, шт.":rates[j],s["sku"+(j-4)]||"",+q.toFixed(3)].join(" ")), a.cart.some(z=>z.role===10)?"":"Кромка, м "+a.extra.edge,"Подсветка, м "+a.extra.light].join("\n")
+    }
+    function notify5(n){flash=n;refresh()}
+    async function copy5(str){try{await navigator.clipboard.writeText(str);notify5("Скопировано")}catch{saveFile("spisok.txt",str)}}
+    function pane(n,u,a){
+      const m=s.m[i],v=money(a.total),subhead=names[n],price=a.valid?v:a.missing.join(", ")||"Проверьте размеры",id=group.indexOf(u);
+      
+      if(u==="hdf")return ["Остатки ХДФ",draft("hdfL","Длина")+draft("hdfB","Ширина")+draft("hdfQ","Количество","шт.")+memo];
+      if(u==="catalog")return ["Каталог",wide("Открыть каталог","openCat(1)")];
+      if(u==="room")return ["Помещение",room()];
+      if(u==="unit")return ["Модуль "+(i+1)+" · "+kindName(m),moduleEdit(m)+wide("Отменить изменение","undo()"),walls[m.a]+" · "+m.w+" мм"];
+      if(u==="dimensions")return ["Общие размеры кухни",dimensionEdit()+wide("Помещение","go(6,'room')")];
+      if(u==="transfer")return ["Перенести модуль",walls.map((label,j)=>wide(label,"s.m[i].a="+j+";wall="+j+";sub('')")).join("")];
+      if(u==="formats")return ["Форматы и стоимость",compare()];
+      if(n===0){
+        let top=input("Название",s,"name",0,0,"text")+'<div class="pairs">'+btn("Сохранить","snapshotOrder();notify5('Вариант сохранён')")+btn("Сохранить копию","snapshotOrder();notify5('Копия сохранена')")+btn("Новый проект","if(confirm('Создать новый проект?')){s=sample();s.m=[unit(0,600)];i=wall=0;refresh()}")+btn("Открыть JSON","$('import5').click()")+'</div><input id="import5" type="file" hidden accept=".json" onchange="loadFile(this.files[0])">'+jump("Пробная кухня","sample")+wide("Скачать JSON проекта","saveFile('kitchen.json',JSON.stringify(s,null,2))")+wide("Отменить последнее изменение","undo()")+tag("Мои проекты и заказы")+
+        ["Все",...stages].map((label,j)=>btn(label,"filterStage="+(j-1)+";refresh()",filterStage===j-1)).join("")+archiveList();
+        if(u==="sample")return ["Пробная кухня",["Ряд 4000","Ряд 3400"].map((label,j)=>wide(label,"if(confirm('Заменить текущую кухню?')){s=demo("+!!j+");i=wall=0;go(-1)}")).join("")];
+        return [subhead,top,"Автосохранение на этом устройстве"]
+      }
+      if(n===1){
+        if(u==="suppliers")return ["Поставщики","<p>Демо-поставщики · без отправки</p>"+suppliers9.map(([n,g],j)=>wide(n+"<br><small>"+g+"</small>","s.ui.supplier=suppliers9["+j+"][0];sub('request')")).join("")];
+        if(u==="journal")return ["Заявки поставщикам",journal9()];
+        if(u==="request")return ["Заявка поставщику",draft("supplier","Поставщик","Название")+'<pre style="white-space:pre-wrap">'+esc(supplierText())+'</pre>'+wide("Записать заявку в журнал","record9()")+wide("Скопировать список","copy5(supplierText())"),"Вся ведомость проекта · без отправки"];
+        return [subhead,tag("Поставщики")+jump("Справочник поставщиков","suppliers")+jump("Журнал заявок","journal")+jump("Заявка поставщику","request")+wide("Демо-заявка на МДФ","record9(true)")+tag("Ведомость для поставщика")+'<div class="pairs">'+btn("Скачать PDF","report(10);window.print()")+btn("Скопировать список","copy5(supplierText())")+btn("Таблица CSV","csv9(supplierText().split('\\n').filter(Boolean).map(x=>[x]),'vedomost.csv')")+btn("Текст TXT","saveFile('zakupka.txt',supplierText())")+"</div>"+wide("Ведомость с ценами","report(1)"),"Материалы и заявки"]
+      }
+      if(n===2)return [subhead,input("Номер",s,"orderNo",0,0,"text")+input("Имя клиента",s,"client",0,0,"text")+draft("phone","Телефон","+7")+draft("address","Адрес","Адрес")+
+        stages.map((label,j)=>btn(label,"s.stage="+j+";refresh()",s.stage===j)).join("")+metric("Ориентировочная цена",price)+metric("Распил",money(a.sawing))+metric("Доставка",money(choice10(0)?rate10(5):s.p[9]))+
+        '<details id="formula"><summary>Формула для мебельщика</summary>'+orderEdit()+"</details>"+wide("Цена и доставка","report(3)")+wide("Предпросмотр КП","report(2)")+wide("Скопировать текст","copy5(s.name+' · '+$('orderTotal').textContent)")+'<span hidden id="orderTotal">'+price+'</span>'+wide("Сохранить заказ","snapshotOrder();notify5('Заказ сохранён')")+tag("Предыдущие способы расчёта")+wide("Закупка и себестоимость","report(1)"),"Номер, цена, КП"];
+      if(n===3){
+        if(!u)return [subhead,group.map((label,j)=>'<button class="menuitem" onclick="sub(\''+label+'\')">'+icon([11,9,17,16,14,7,6][j])+'<span>'+label+'</span>›</button>').join("")];
+        let rows=["Накладные|Полунакладные|Вкладные|Угловые|Для фальшпанели и холодильника|Для стекла и алюм. рамки|Прочее|Ответные планки|Заглушки и комплектующие","Скрытого монтажа|Обычные (шариковые)|Роликовые","Скоба|Рейлинг|Кнопка|Накладная|Торцевая|Врезная|Tip-On|Толкатель|Gola"];
+        if(id<3&&id>=0)return [u,tag("Вид")+choice("type"+id,["Все",...rows[id].split("|")])+(id===2?tag("Межосевое расстояние, мм")+choice("centres",[96,128,160,192,256,320],2)+choice("orientation",["Вертикально","Горизонтально"])+draft("fromTop","От верха")+draft("fromEdge","От края")+input("Установить ручки",s,"handle",0,1,"checkbox")+tag("Цвет"):"")+blank("Каталог")+memo+input("Артикул",s,"sku"+id,0,0,"text")+input(id===1?"₽ за пару":"₽ за шт.",s.p,id+4,0,1e7)+btn("Сбросить","s.sku"+id+"='';s.ui.type"+id+"=0;refresh()")];
+        if(id===3)return [u,choice("lift",["Все"])+tag("Модель")+blank("Подъёмные механизмы")];
+        if(id===4)return [u,(s.m.some(x=>x.k===3)?blank("Каталог вытяжек"):"<p>Сначала добавьте варочную панель.</p>")+wide("Открыть модули","go(12)")];
+        if(id===5)return [u,jump("Сменить столешницу","catalog")+tag("Глубина столешницы, мм")+[600,650,700,800,900].map(d=>btn(d,"s.limit="+d+";refresh()",s.limit===d)).join("")+topEdit()+tag("В углу")+choice("joint",["Еврозапил","Соединительная Т-планка"])+tag("Стеновая панель")+choice("wallPanel",["Нет","Есть"])+memo];
+        return ["Подсветка LED",tag("Где лента")+input("Под верхними · рабочая зона",s,"led",0,1,"checkbox")+input("Подсветка, ₽/м",s,"lightRate",0,1e7)+memo+["В профиле Gola","Под полками верхних","В верхних, по стойкам","В пенале","Внутри нижних, с датчиком двери","В цоколе · подсветка пола","Над верхними · на потолок","Остров · подсветка по низу"].map((t,j)=>tag(t)+choice("led"+j,["Выкл","Вкл"])).join("")];
+      }
+      if(n===4){
+        const profiles="Багет|Ступени|Филёнка|Шейкер|Рамка|Гладкий|Тонкая рамка|Модерн|Прованс|Классика|Скос|Кантри|Линии|Линии верт.|Рейка (флутинг)".split("|");
+        return [subhead,choice("facemat",["ЛДСП 16","МДФ крашеный 18","Панель 18","Алюм. рамка + стекло"],1)+'<div class="cards profile">'+profiles.map((label,j)=>btn('<span class="door d'+j+'"></span>'+label,"s.ui.style="+j+";refresh()",s.ui.style===j)).join("")+"</div>"+memo+tag("Нижние фасады")+shades(0)+tag("Верхние фасады")+shades(1)];
+      }
+      if(n===5)return [subhead,hd("back")+tag("Материал")+choice("bodyMat",["Все","ЛДСП","Фанера","МДФ"])+jump("Каталог корпуса","catalog")+memo+tag("Или простой цвет")+shades(2)+tag("Цоколь")+choice("plinth",["ЛДСП в цвет корпуса","Пластиковый"])+input("Высота, мм",s,"b",50,250)+input("Цена за метр",s.p,7,0,1e7)];
+      if(n===6)return ["Ракурс",["Спереди","¾ справа","¾ слева","Сбоку","Сверху"].map((t,j)=>btn(t,"mode=0;yaw="+[0,.68,-.68,1.56,0][j]+";pitch="+[.01,.3,.3,.06,1.56][j]+";dx=dy=0;zoom=1;refresh()")).join("")+wide("Развёртки стен","mode=1;go(-1)")+wide("План сверху","mode=2;go(-1)")+wide("Сброс вида","yaw=.38;pitch=.31;zoom=1;dx=dy=0;draw()")+jump("Помещение и размеры","room")+tag("Помещение · угловой выступ")+choice("protrusion",["Левый угол","Правый угол"])+draft("protrW","Ширина вдоль задней стены")+draft("protrD","Глубина выступа от стены")+tag("Изображение")+choice("render",["Как фото","Контрастный стиль"])+memo];
+      if(n===7){
+        let tabs=["Итог","Листы","Кромка","Фурнитура","Прочее"].map((t,j)=>btn(t,"matPage="+j+";refresh()",matPage===j)).join("");
+        const sections=[metric("Себестоимость",a.valid?money(a.cost):"—")+wide("Ведомость","report(1)"),metric("ЛДСП · "+formats[s.format].join(" × "),a.valid?a.q[0]+" лист.":"—")+metric("Фасады",a.q[1].toFixed(2)+(a.cart.some(z=>z.role===1)?" лист.":" м²"))+metric("ХДФ",a.q[2].toFixed(2)+(a.cart.some(z=>z.role===2)?" лист.":" м²"))+jump("Форматы и цены","formats"),metric("Кромка",a.extra.edge.toFixed(2)+" м")+input("Кромка, ₽/м",s,"edgeRate",0,1e7)+wide("Стороны деталей","report(8)"),[4,5,6].map(j=>metric(rates[j],a.q[j])).join("")+wide("Выбрать фурнитуру","go(3)"),metric("Столешница",a.q[3]+" шт.")+metric("Подсветка",a.extra.light+" м")+wide("Прайс","report(3)")];
+        return [subhead,tabs+sections.filter((_,j)=>!matPage||matPage===j).join(""),"Листы, кромка и комплектующие"]
+      }
+      if(n===10)return ["Проверить перед производством",checks(a)+wide("Посадочные места и вырезы","go(13,'mount')")+wide("Настройка присадки","go(20,'drill')"),"Технолог"];
+      if(n===11)return [subhead,metric("Коэффициент кухни",String(a.mult))+metric("Цена",a.valid?money(a.before):"—")+input("Скидка, %",s,"discount",0,100)+metric("Итоговая цена",price)+compare10(a)+wide("Общий прайс · сушилки и 09","report(3)")+wide("Заказ и КП","go(2)")];
+      if(n===12)return [subhead,wallButtons()+tag("Сторона угла кухни")+[1,2].map(j=>btn(j===1?"Слева":"Справа","corner=wall="+j+";refresh()",corner===j)).join("")+jump("Общие размеры кухни","dimensions")+tag("Добавить шкаф и технику")+'<div class="cards">'+card("Шкаф с дверцей",0,600,17)+card("Бутылочница",0,200,13,"Бутылочница")+card("Ящики",1,600,5)+card("Шкаф 2 дверцы",0,800)+card("Пенал",6,600,4)+card("Угловой",0,1000,15,"Угловой")+'</div>'+[1,0,2,3].map(j=>listing(j)).join("")+wide("Добавить технику","go(13)")+wide("Отменить изменение","undo()")+"<p>Угловой и бутылочница пока используют базовый короб.</p>",s.m.filter(x=>x.a===wall).length+" в ряду · "+span(wall)+" мм"];
+      if(n===13){
+        if(u==="mount")return ["Посадочные места и вырезы",mount9()];
+        return [subhead,wallButtons()+frPanel()+tag("Добавить технику")+'<div class="cards">'+card("Мойка",2,800)+card("Варочная + духовка",3,600,5)+card("Посудомойка",4,450,4)+card("Посудомойка",4,600,4)+'</div>'+jump("Посадочные места и вырезы","mount")];
+      }
+      if(n===14)return [subhead,btn("Есть","wall=3;if(!span(3))put(0,600,3);else refresh()",!!span(3))+btn("Нет","if(span(3)&&confirm('Удалить все модули острова?')){s.m=s.m.filter(x=>x.a!==3);if(!s.m.length)s.m=[unit(0,600)];wall=i=0;refresh()}",!span(3))+(span(3)?listing(3)+input("Проход, мм",s,"islandGap",0,10000)+input("Сдвиг, мм",s,"islandShift",-10000,10000):"")+wide("Добавить модуль острова","wall=3;go(12)")];
+      if(n===15)return ["Угол, боковая стена",btn("Без угла","if(span(corner)&&confirm('Убрать модули выбранной боковой стены?')){s.m=s.m.filter(x=>x.a!==corner);if(!s.m.length)s.m=[unit(0,600)];i=wall=0;refresh()}",!span(corner))+btn("+ Угловой 1000","put(0,1000,corner,'Угловой')")+tag("Сторона угла")+[1,2].map(j=>btn(j===1?"Угол слева":"Угол справа","corner="+j+";refresh()",corner===j)).join("")+input("Отступ в углу, мм",s,"corner"+corner,0,3000)+[30,50,70].map(t=>btn(t,"s.corner"+corner+"="+t+";refresh()",s["corner"+corner]===t)).join("")+tag("Нижний угол")+choice("angleDetails",["Планки","Опоры","Фасады"])+wide("Вид сверху","mode=2;go(-1)")+wide("Проверить открывание","go(10)")+blank("Планки в 3D")+"<p>Угловой шкаф пока представлен прямым коробом. Траектории проверяются вручную.</p>"];
+      if(n===16){
+        if(u==="upper")return ["Верхний над · "+kindName(m),upperBack11(m)+tag("Ширина · только этот верхний")+upperForm(m)];
+        return ["Верхние, антресоли, карниз",tag("Верхние модули")+btn("Есть","s.m.forEach(x=>x.u=x.a!==3&&![5,6].includes(x.k));refresh()",layout().some(x=>x.up))+btn("Нет","s.m.forEach(x=>x.u=false);refresh()",!layout().some(x=>x.up))+wallButtons()+draft("upperNew","Ширина нового шкафа",600)+wide("+ Добавить верхний шкаф","addUpper()")+tag("Состав верхнего ряда")+[0,1,2].map(j=>listing(j,true)).join("")+tag("Глубина верхних, мм")+[300,320,340,350].map(x=>btn(x,"s.r="+x+";refresh()",x===s.r)).join("")+input("Высота верхних",s,"v",300,1300)+input("Антресоль",s,"l",0,700)+tag("Карниз по всему верху")+choice("cornice",["Нет","Есть"])+memo]
+      }
+      if(n===20){
+        if(u==="drill")return ["Настройка присадки",tag("Крепёж корпуса")+choice("fix",["Евровинт","Эксцентрик","Шкант"])+tag("Кромка и прифуговка")+draft("edTh","Толщина кромки")+draft("joint5","Прифуговка")+jump("Просмотр отверстий","holes")+jump("Карта присадки · PDF","holes")+memo];
+        if(u==="holes")return ["Технологическая карта · отверстия и кромка",blank("Карта отверстий и PDF")+wide("Настройка присадки","sub('drill')")+wide("Кромка деталей","report(8)")];
+        if(u==="editor")return ["Редактор чертежей",tag("Файл")+draft("drawing","Чертёж","Чертёж 1")+tag("Настройки · параметры линии")+choice("axes",["3D-вид","По осям","Зацеп"])+draft("angle","Угол, °","Авто")+draft("length","Длина, мм","Авто")+tag("Масштаб")+choice("scale",["−","100%","+"],1)+tag("Помощь в чертеже")+tag("Рисование")+choice("tool",["Линия","Штрих","Панель","Эскиз"])+tag("Правка и размеры")+choice("editTool",["Выбрать","Деталь","Размер","Удалить","Размер объекта"])+tag("Шаблоны и лист")+jump("Мебель","templates")+jump("PDF / фото","photo")+choice("shift",["Сдвиг"])+blank("Поле чертежа")];
+        if(u==="templates")return ["Чертежи мебели",choice("template",["Тумба с дверцей"])+tag("Открыть копию · Показать подсказку · Заполнить текущий")+blank("Библиотека шаблонов")+jump("К редактору","editor")];
+        if(u==="photo")return ["PDF / фото",blank("Импорт подложки")+jump("К редактору","editor")];
+        return [subhead,tag("Работа с чертежом")+wide("Конструкция кухни","mode=1;go(-1)")+jump("Редактор чертежей","editor")+tag("Проверка перед производством")+wide("Проверить перед производством","go(10)")+wide("Посадочные места техники","go(13,'mount')")+tag("Карты для цеха")+jump("Открыть карту присадки","drill")+wide("Открыть раскрой и ЧПУ","navTo(9)")+tag("Скачать файлы")+wide("Чертежи — PDF","report(9)")+wide("Таблица CSV (Excel)","report(4);csv()")+wide("Документация — PDF","report(4)"),"Конструкция, присадка и файлы для цеха"]
+      }
+      return [subhead,""]
+    }
+    function upperForm(m){
+      let max=m.w;
+      for(let b of layout().filter(b=>b.a===m.a&&b.j>i)){
+        if(b.up||b.high)break;
+        max+=b.w
+      }
+      return override(m,"upWidth","Ширина, мм",m.w,150,Math.min(max,6000))+
+        "<p>Доступно до "+max+" мм. Фактически "+widthUp({...m,o:layout()[i].o})+" мм. Низ не меняется.</p>"+
+        tag("Положение · высота "+sizeOf(m).v+" мм")+
+        ["Навесной","До столешницы","Электро / индукция — 650","Газ — 750"].map((n,j)=>btn(n,"s.m[i].gapMode="+j+";refresh()",(m.gapMode||0)===j)).join("")+
+        (!m.gapMode?override(m,"upHeight","Высота",s.v,300,1300):"")+
+        override(m,"upDepth","Глубина",s.r,200,600)+tag("Сушилка для посуды")+
+        ["Без сушилки","Один ярус","Два яруса"].map((n,j)=>btn(n,"s.m[i].dry="+j+";refresh()",(m.dry||0)===j)).join("")+
+        (m.dry?"<p>Полки сняты. Цена комплекта задаётся в прайсе мастерской.</p>"+wide("Ставки сушилок","report(3)")+"<p></p>":override(m,"upShelves","Полки",2,0,8))+
+        wide("Вернуть общие размеры","for(const k of ['upWidth','gapMode','upHeight','upDepth'])delete s.m[i][k];refresh()")
+    }
+    function addUpper(){
+      let x=layout().find(m=>m.a===wall&&!m.high&&!m.up&&wall!==3&&m.w>=(+s.ui.upperNew||600)&&(+s.ui.upperNew||600)>=150);
+      if(!x)return notify5("Нет свободного нижнего модуля такой ширины. Независимый верх пока не подключён.");
+      s.m[x.j].upWidth=Math.round(+s.ui.upperNew||600);s.m[x.j].u=true;refresh()
+    }
+    let checked11=new Set(),cutStep11=0;
+function items11(raw,a,mat){
+ let masks=new Map(a.extra.lines.map(r=>[r.index,r.mask]));
+ return raw.placed.map((p,index)=>{
+ let mask=masks.get(p.src)??0,rot=p.w!==p.ox,review=rot&&mask!==0&&mask!==15;
+ let key=JSON.stringify([s.name,mat,s.format,s.kerf,s.trim,s.grain,p,mask,choice10(3,1)]);
+ let edge=["Д1","Д2","Ш1","Ш2"].filter((n,k)=>mask&(1<<k)).join(", ")||"—";
+ return {...p,index,key,rot,review,mask,edge}
+ })
+}
+function active11(){
+ let a=calc(),mat=["ЛДСП","Фасад","ХДФ"][cutPage],raw=cuts(a.parts,mat,true);
+ return {mat,items:raw?items11(raw,a,mat).filter(p=>p.j===cutSheet):[]}
+}
+function check11(index,yes){
+ let p=active11().items.find(p=>p.index===index);if(!p)return;
+ if(yes)checked11.add(p.key);else checked11.delete(p.key);
+ showCut()
+}
+function labels11(items,mat){
+ if(!items.length)return "<p>Нет деталей.</p>";
+ let todo=items.filter(p=>p.review&&!checked11.has(p.key));
+ return "<h3>Этикетки · лист "+(cutSheet+1)+"</h3><p>"+mat+" · "+items.length+" шт. Стороны указываются по исходному чертежу. Д1 и Д2 вдоль первого размера, Ш1 и Ш2 вдоль второго. При повороте сверяйте с картой. Толщина кромки не вычтена.</p>"+
+ (todo.length?'<p style="color:#9b362b">Печать заблокирована. Сверьте стороны кромки · '+todo.length+'</p>':wide("Открыть этикетки","print11()"))+
+ items.filter(p=>p.review).map(p=>'<label style="display:block;border-bottom:1px solid #ccd7d4;padding:8px 0"><input style="width:auto" type="checkbox" '+(checked11.has(p.key)?"checked":"")+' onchange="check11('+p.index+',this.checked)"> Сверено · №'+(p.index+1)+' · модуль '+p.id+' · '+esc(p.n)+'<br>'+p.ox+' × '+p.oy+' → '+p.w+' × '+p.h+' · '+p.edge+'<br>На листе X '+p.x+', Y '+p.y+'</label>').join("")
+}
+function print11(){
+ let {mat,items}=active11();
+ if(!items.length||items.some(p=>p.review&&!checked11.has(p.key)))return showCut();
+ $("paper").innerHTML=btn("Назад в раскрой","showCut()")+btn("Печать / PDF","window.print()")+btn("CSV","export11()")+
+ '<section class="labels11">'+items.map(p=>'<article><small>'+esc(s.name)+' · '+mat+' · лист '+(p.j+1)+' · №'+(p.index+1)+'</small><h3>Модуль '+p.id+' · '+esc(p.n)+'</h3><strong>'+p.ox+' × '+p.oy+' мм</strong><p>На листе '+p.w+' × '+p.h+(p.rot?' · поворот 90°':'')+'<br>X '+p.x+' · Y '+p.y+'</p>Кромка по чертежу · '+p.edge+'<br><small>Без вычета кромки · для сверки</small></article>').join("")+'</section>';
+ $("paper").scrollTop=0
+}
+function export11(){
+ let {mat,items}=active11();if(items.some(p=>p.review&&!checked11.has(p.key)))return;
+ csv9([["Проект","Материал","Лист","№","Модуль","Деталь","Д","Ш","X","Y","Поворот","Кромка по чертежу"],...items.map(p=>[s.name,mat,p.j+1,p.index+1,p.id,p.n,p.ox,p.oy,p.x,p.y,p.rot?90:0,p.edge])],"labels-"+(cutSheet+1)+".csv")
+}
+function saw11(items,L,B,K,margin){
+ let steps=[],rest=[],blocked=[];
+ function split(list,x,y,w,h){
+ if(!list.length){if(w>0&&h>0)rest.push({x,y,w,h});return}
+ if(list.length===1&&list[0].w===w&&list[0].h===h)return;
+ let choices=[];
+ for(let vertical of [w>=h,w<h]){
+ let axis=vertical?"x":"y",len=vertical?"w":"h",start=vertical?x:y,end=start+(vertical?w:h);
+ for(let pos of new Set(list.flatMap(p=>[p[axis]+p[len],p[axis]-K]))){
+ if(pos<=start||pos>=end||pos+K>end)continue;
+ let left=[],right=[],ok=true;
+ for(let p of list){
+ if(p[axis]+p[len]<=pos)left.push(p);
+ else if(p[axis]>=pos+K)right.push(p);
+ else{ok=false;break}
+ }
+ if(ok&&(!left.length&&pos-start<K||!right.length&&end-pos-K>0&&end-pos-K<K))continue;if(ok)choices.push({vertical,axis,pos,start,left,right,score:Math.abs(left.length-right.length)})
+ }
+ }
+ let cut=choices.sort((a,b)=>a.score-b.score)[0];
+ let origin=list.find(p=>p.x===x&&p.y===y&&p.split11);
+ if(origin){
+ let vertical=origin.split11.vertical;
+ if(origin.w===w)vertical=false;
+ else if(origin.h===h)vertical=true;
+ let pos=vertical?x+origin.w:y+origin.h;
+ let first=list.filter(p=>vertical?p.x+p.w<=pos:p.y+p.h<=pos),second=list.filter(p=>vertical?p.x>=pos+K:p.y>=pos+K);
+ if(first.length+second.length===list.length&&pos+K<=(vertical?x+w:y+h))cut={vertical,axis:vertical?"x":"y",pos,start:vertical?x:y,left:first,right:second};
+ }
+ if(!cut){blocked.push(...list);return}
+ let {vertical,axis,pos,start,left,right}=cut;
+ steps.push({x,y,w,h,axis,pos,offset:pos-start});
+ if(vertical){split(left,x,y,pos-x,h);split(right,pos+K,y,x+w-pos-K,h)}
+ else{split(left,x,y,w,pos-y);split(right,x,pos+K,w,y+h-pos-K)}
+ }
+ split(items,margin,margin,L-2*margin,B-2*margin);
+ let good=rest.filter(r=>Math.min(r.w,r.h)>=80&&Math.max(r.w,r.h)>=200);
+ return {steps,rest,good,blocked}
+}
+function plan11(items,raw){
+ if(!items.length)return "<p>Лист пуст</p>";
+ let {L,B,K,margin}=raw,{steps,rest,good,blocked}=saw11(items,L,B,K,margin);
+ let fill=items.reduce((s,r)=>s+r.w*r.h,0)*100/(L*B);
+ if(blocked.length)return "<p>Сквозные резы для всей раскладки не найдены. Нужна ручная проверка деталей "+blocked.map(p=>"№"+(p.index+1)).join(", ")+". Выберите «Вариант» → «Сквозные резы».</p>";
+ let fmt=r=>r.w+" × "+r.h+" · X "+r.x+" Y "+r.y;
+ let info="<h3>Лист "+(cutSheet+1)+" · "+fill.toFixed(1)+"% деталей</h3><p>Деловые остатки от 80 × 200 мм · "+good.length+". Мелкие · "+(rest.length-good.length)+". Расчёт после торцовки и пропила.</p>"+good.map(r=>"<p>"+fmt(r)+"</p>").join("");
+ if(cutTool==="Остатки")return info+btn("Выгрузить остатки CSV","rests11()");
+ if(!steps.length)return info;
+ cutStep11=Math.min(Math.max(0,cutStep11),steps.length-1);
+ let z=steps[cutStep11],v=z.axis==="x";
+ return '<h3>Рез '+(cutStep11+1)+' из '+steps.length+'</h3><p>Предварительная схема после торцовки. Начало координат сверху слева. Сверьте перед распилом.</p><svg width="100%" viewBox="0 0 '+L+' '+B+'"><rect width="'+L+'" height="'+B+'" fill="#eef0ed"/>'+items.map(p=>'<rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" fill="#adcfc5" stroke="white" stroke-width="6"/>').join("")+'<rect x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" fill="none" stroke="#154c45" stroke-width="16"/><path d="M '+(v?z.pos:z.x)+' '+(v?z.y:z.pos)+' '+(v?'v '+z.h:'h '+z.w)+'" stroke="#ce442c" stroke-width="22"/></svg><p>Заготовка '+fmt(z)+'<br>'+z.offset+' мм '+(v?'от левого':'от верхнего')+' края заготовки. Пропил '+K+' мм.</p>'+btn("Назад","cutStep11--;showCut()")+btn("Далее","cutStep11++;showCut()")+info
+}
+function rests11(){
+ let a=calc(),{items,mat}=active11(),{L,B,K,margin}=cuts(a.parts,mat,true),r=saw11(items,L,B,K,margin);if(r.blocked.length)return;
+ csv9([["Материал","Лист","X","Y","Длина","Ширина"],...r.good.map(p=>[mat,cutSheet+1,p.x,p.y,p.w,p.h])],"rests-"+(cutSheet+1)+".csv")
+}
+
+function variant11(){
+let current=!!s.straight11,other,now=calc();
+let original=s;try{s={...original,straight11:!current};other=calc()}finally{s=original}
+let pair=current?[other,now]:[now,other];
+return "<p>Способ раскладки для всех материалов влияет на количество листов и смету. Смена варианта сбрасывает сверку кромок.</p>"+pair.map((a,j)=>wide((j?"Сквозные резы":"Компактно")+(current===!!j?" ✓":"")+" · ЛДСП "+a.q[0]+" л. · "+(a.valid?money(a.total):"проверьте расчёт"),"s.straight11="+!!j+";cutSheet=cutStep11=0;refresh();showCut()")).join("")
+}
+function showCut(){
+      const a=calc(),mat=["ЛДСП","Фасад","ХДФ"][cutPage],raw=cuts(a.parts,mat,true);
+      if(!raw||cutSheet>=raw.count)cutSheet=0;
+      let info="",tools=["Формат","Остатки","Импорт","Пропил","Текстура","Резы","Мельче","Крупнее","Вариант","PDF","Этикетки","DXF"];
+      if(cutTool==="Формат")info=wide("Формат листа и цены","go(7,'formats')")+blank("Свой формат");
+      
+      if(cutTool==="Пропил")info=input("Пропил ЛДСП",s,"kerf",0,15)+input("Торцовка ЛДСП",s,"trim",0,100);
+      if(cutTool==="Текстура")info=input("ЛДСП без поворота",s,"grain",0,1,"checkbox");
+      if(cutTool==="DXF"||cutTool==="ЧПУ")info=tag("Экспорт в ЧПУ")+choice("cnc",["Деталь и присадка","Листы раскроя"])+tag("Деталь")+draft("cncId","Позиция","№")+tag("Установка")+choice("cncSide",["Пласть A","Пласть Б"])+tag("Проверка по артикулу")+blank("Экспорт и архив ZIP");
+      if(cutTool==="Импорт")info=blank(cutTool);
+if(cutTool==="Вариант")info=variant11();
+if(raw){let items=items11(raw,a,mat).filter(p=>p.j===cutSheet);
+if(cutTool==="Этикетки")info=labels11(items,mat);
+if(["Остатки","Резы"].includes(cutTool))info=plan11(items,raw)}
+      let board=(s.straight11?'<div>Сквозные резы · предварительный расчёт</div>':'')+cuts(a.parts,mat);
+      $("paper").innerHTML='<h2>Раскрой</h2><div class="cutlayout"><div id="board">'+board+'</div><div class="cutbar">'+wide("Экспорт в ЧПУ","cutTool='ЧПУ';showCut()")+wide("Остатки ХДФ","cutPage=2;cutTool='Остатки';showCut()")+
+      ["ЛДСП","Фасад","ХДФ"].map((l,j)=>btn(l,"cutPage="+j+";cutSheet=0;cutStep11=0;showCut()",cutPage===j)).join("")+'<hr>'+tools.map(l=>btn(l,l==="PDF"?"window.print()":l==="Крупнее"||l==="Мельче"?"resizeSheet("+(l==="Крупнее"?1.15:.87)+")":"cutTool=cutTool==='"+l+"'?'':'"+l+"';showCut()",cutTool===l)).join("")+
+      '<div id="cutTools">'+info.replaceAll('refresh()','refresh();showCut()')+'</div><hr>'+Array.from({length:raw?.count||0},(_,j)=>btn(j+1,"cutSheet="+j+";cutStep11=0;showCut()",j===cutSheet)).join("")+'<p>Печать всех листов выбранного материала</p></div></div>';
+      $("board").querySelectorAll(".sheet").forEach((e,j)=>{e.classList.toggle("inactive",j!==cutSheet);if(e.previousSibling?.nodeType===3)e.previousSibling.textContent=""});
+      $("modal").className="full5";if(!$("modal").open)$("modal").showModal()
+    }
+    function resizeSheet(f){let b=$("board").querySelector(".sheet:not(.inactive)");if(b)b.style.width=Math.min(300,Math.max(40,(parseFloat(b.style.width)||100)*f))+"%"}
+    function elevations(){
+      const A=s.b+s.h+s.t+s.g+s.v+s.l,arr=layout(),edge="#434950";
+      let base=0,out="";
+      const rect=(x,y,w,h,fill,stroke=edge)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="4"/>';
+      const txt=(x,y,t,size=84,anchor="middle")=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#41454a" text-anchor="'+anchor+'" font-family="monospace">'+t+'</text>';
+      const line=(x,y,X,Y)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="#7e786b" stroke-width="4"/>';
+      for(let a of [1,0,2,3]){
+        if(!span(a))continue;
+        let start=base;
+        out+=txt(base,-66,a===3?"Остров":"Стена "+(a+1),86,"start");
+        for(let m of arr.filter(x=>x.a===a)){
+          let {w,k,high,up,j,n}=m,{v,h}=sizeOf(m),H=k===5&&m.fr9?m.fr9.h:high?A-s.b:h,y=A-(k===5&&m.fr9?0:s.b)-H;
+          out+='<g style="cursor:pointer" onclick="choose('+j+')">';
+          const panel=(y,H,color,upper=false)=>{
+            let drawers=!upper&&k===1,cnt=drawers?Math.max(1,n):1,cols=w>600&&(upper||![1,3,4,5,7].includes(k))?2:1;
+            out+=rect(base,y,w,H,openDoors?s.c[2]:color);
+            if(openDoors||(!upper&&k===7)){
+              let count=upper?y===0&&s.l?0:shelfUp(m):drawers?cnt-1:n;
+              for(let r=1;r<=count;r++)out+=rect(base+16,y+H*r/(count+1),w-32,12,"#dedad2");
+              return
+            }
+            for(let z=0;z<cnt;z++){
+              if(z)out+=line(base,y+H*z/cnt,base+w,y+H*z/cnt);
+              if(cols===2)out+=line(base+w/2,y,base+w/2,y+H);
+              if(s.handle)for(let col=0;col<cols;col++){
+                if(drawers)out+=rect(base+w/2-70,y+H*z/cnt+40,140,8,"#292d30");
+                else out+=rect(base+(cols===1?w-52:w/2+(col?37:-48)),y+(upper?Math.max(10,H-174):38),9,Math.min(130,H-40),"#292d30");
+              }
+            }
+          };
+          out+=rect(base,A-s.b,w,s.b,"#d8d4cd");
+          if(!high)out+=rect(base,y-s.t,w,s.t,s.c[3]);
+          panel(y,H,m.face||s.c[0]);
+          if(k===3)out+=rect(base+9,y+12,w-18,h-140,"#393e45")+rect(base+40,y+110,w-80,h-270,"#25292f")+rect(base+60,y+84,w-120,10,"#bcc0c3");
+          if(k===6)out+=line(base,A-s.b-s.h-s.t,base+w,A-s.b-s.h-s.t);
+          if(up){w=widthUp(m);panel(s.l,v,s.c[1],true);if(s.l)panel(0,s.l,s.c[1],true);w=m.w}
+          if(i===j&&[12,16,13].includes(screenId))out+=rect(base,screenId===16?0:y,w,screenId===16?s.l+v:H,"#ffb62933","#c98711");
+          out+="</g>";
+          if(dims)out+=line(base,A+148,base+w,A+148)+line(base,A+126,base,A+171)+line(base+w,A+126,base+w,A+171)+txt(base+w/2,A+246,w,Math.min(86,w/2.2));
+          base+=w;
+        }
+        if(dims)out+=line(start,A+290,base,A+290)+txt((base+start)/2,A+397,span(a),94);
+        base+=310
+      }
+      const end=base-210;
+      if(dims)out+=line(end,0,end,A)+line(end-18,0,end+18,0)+line(end-18,A,end+18,A)+'<g transform="translate('+(end+110)+' '+A/2+') rotate(-90)">'+txt(0,0,A)+'</g>';
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -200 '+(base+125)+' '+(A+680)+'">'+out+'</svg>'
+    }
+
+    function moduleEdit(m){return "<h2>Модуль " +
+            (i + 1) +
+            "</h2>" +
+            select("Секция", "a", walls) +
+            select("Тип", "k", types) +
+            input("Ширина, мм", m, "w", 200, 1400) + individual(m)+
+(m.k===5&&m.fr9?"<p>"+esc(m.fr9.name)+" · "+modes9[m.fr9.mode]+" · "+m.fr9.w+" × "+m.fr9.h+" × "+m.fr9.d+" мм · боковые зазоры "+m.fr9.left+" / "+m.fr9.right+"</p>":"")+
+(m.k===3?wide("Варочная · вырез","go(13,'mount')"):"")+
+            (m.k===3||m.k===5||m.k===7?"":m.face?input("Цвет фасада модуля",m,"face",0,0,"color")+btn("Вернуть общий цвет","delete s.m[i].face;refresh()"):btn("Свой цвет фасада","s.m[i].face=s.c[0];refresh()")) +
+            ([0, 1, 6, 7].includes(m.k)
+              ? input(
+                  m.k === 1 ? "Ящики" : "Полки",
+                  m,
+                  "n",
+                  m.k === 1 ? 1 : 0,
+                  8,
+                )
+              : "") +
+            (![5, 6].includes(m.k) && m.a !== 3
+              ? input("Верхний шкаф", m, "u", 0, 1, "checkbox")
+              : "") +
+            '<div class="row">' +
+            btn("←", "move(-1)") +
+            btn("→", "move(1)") +
+            btn(
+              "Копия",
+              "if(s.m.length<100){s.m.splice(i,0,{...s.m[i]});i++;refresh()}",
+            ) +
+            btn("Удалить", "if(s.m.length>1){s.m.splice(i,1);refresh()}") +
+'</div>'}
+    function dimensionEdit(){return "<h2>Общие размеры, мм</h2>" +
+              btn("Верх включить","s.m.forEach(m=>m.u=m.a!==3&&![5,6].includes(m.k));refresh()")+
+              btn("Выключить","s.m.forEach(m=>m.u=false);refresh()")+
+              "<h3>Глубина верхних</h3>"+[300,320,340,350].map(n=>btn(n,"s.r="+n+";refresh()",s.r===n)).join("")+
+              fields.map(([k, a, b, n]) => input(n, s, k, a, b)).join("") +
+              "<p>Высота до столешницы с покрытием " +
+              (s.b + s.h + s.t) +
+              " мм</p>"+topInfo()
+}
+    function refresh(){
+      init(s);if(last&&last!==JSON.stringify(s))checked11.clear();
+      i = Math.min(i, s.m.length - 1);
+      let data = JSON.stringify(s);
+      if (last && last !== data) {
+        historyList.push(last);
+        if (historyList.length > 50) historyList.shift();
+      }
+      last = data;
+      try {
+        localStorage[key] = data;
+      } catch {}
+      paintMenu();draw()
+    }
+    let renderer,
+      scene,
+      cam,
+      yaw = 0.38,
+      pitch = 0.31,
+      zoom = 1,
+      dx = 0,
+      dy = 0;
+    const view = $("view"),
+      T = window.THREE;
+    try {
+      renderer = new T.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+
+    } catch {}
+    function layout() {
+      let lens = walls.map((_, a) =>
+          s.m.reduce((v, m) => v + (m.a === a ? m.w : 0), 0),
+        ),
+        offset = [0, 0, 0, 0],
+        D = Math.max(rowDepth()+18,topSize().depth),
+        W = s.wall0||lens[0];
+      return s.m.map((m, j) => {
+        let { a, w, k } = m,
+          o = offset[a];
+        offset[a] += w;
+        return {
+          ...m,
+          j,
+          o,
+          x: [o, 0, W, (W - lens[3]) / 2 + o+s.islandShift][a],
+          z: [0, setback(1) + o, setback(2) + o + w, Math.max(D,used(1),used(2)) + s.islandGap+topSize().rear][a],
+          angle: [0, Math.PI / 2, -Math.PI / 2, 0][a],
+          high: k === 5 || k === 6,
+          up: m.u && a !== 3 && k !== 5 && k !== 6,
+        };
+      });
+    }
+    let cachedBounds, cacheKey;
+    function draw() {
+      // Keep only the active drawing surface mounted, even with inline canvas display styles.
+      view.querySelectorAll(":scope > svg").forEach(el=>el.remove());
+      if(renderer){
+        const canvas=renderer.domElement;
+        if(mode===0){
+          if(canvas.parentNode!==view)view.prepend(canvas);
+        }else if(canvas.parentNode===view){
+          canvas.remove();
+          touches.clear();drag=pinch=null;
+        }
+      }
+      let W = view.clientWidth,
+        H = view.clientHeight;
+      if (!W || !H) return;
+      let { h, d, b, t, g, v, r, l, c } = s,
+        Y = b + h + t,
+        U = Y + g,
+        A = U + v + l,
+        items = layout();
+
+      if(mode===1||(!renderer&&mode===0)){
+        view.insertAdjacentHTML("afterbegin",elevations());$("hint").textContent=(!renderer&&mode===0?"3D недоступно · ":"")+"Нажмите на модуль";return
+      }
+      if (mode || !renderer) {
+        let plan = mode === 2,
+          out = "",
+          max = 0,
+          deep = 0;
+        for (let m of items) {
+          let {h,d,v,r}=sizeOf(m),Y=b+h+t,U=A-l-v;
+          let { a, j, w, k, o, x, z, high, up } = m;
+          if (plan) {
+            if (a === 2) {
+              x -= d;
+              z -= w;
+            }
+            let width = a === 1 || a === 2 ? d : w,
+              height = width === w && a !== 1 && a !== 2 ? d : w;
+            rect(x, z, width, height, m.face||c[0], j, w);
+            max = Math.max(max, x + width);
+            deep = Math.max(deep, z + height);
+          } else if (a === s.m[i].a) {
+            let hh = k===5&&m.fr9?m.fr9.h:high ? A - b : h;
+            rect(o, A - b - hh, w, hh, m.face||c[0], j, w);
+            if (up) {
+              rect(o, l, widthUp(m), v, c[1], j, w);
+              if (l) rect(o, 0, widthUp(m), l, c[1], j, 0);
+            }
+            if (!high) rect(o, A - Y, w, t, c[3], j, 0);
+            if(k===6) rect(o,A-Y,w,3,"#fff",j,0);
+            if(k===3) rect(o+18,A-Y+t+18,w-36,h-144,"#293232",j,0);
+            if(w>600 && ![1,3,4,5,7].includes(k))rect(o+w/2,A-b-hh,2,hh,"#fff",j,0);
+            if(up && widthUp(m)>600)rect(o+widthUp(m)/2,l,2,v,"#fff",j,0);
+            if (!high && k === 1)
+              for (let z = 1; z < m.n; z++)
+                rect(o, A - b - (h * z) / m.n, w, 2, "#fff", j, 0);
+            max = Math.max(max, o + w);
+            deep = A;
+          }
+        }
+        function rect(x, y, w, h, color, j, n) {
+          out +=
+            '<g onclick="choose(' +
+            j +
+            ')" style="cursor:pointer"><rect x="' +
+            x +
+            '" y="' +
+            y +
+            '" width="' +
+            w +
+            '" height="' +
+            h +
+            '" fill="' +
+            color +
+            '" stroke="' +
+            (i === j ? "#de812f" : "white") +
+            '" stroke-width="14"/>' +
+            (n
+              ? '<text text-anchor="middle" x="' +
+                (x + w / 2) +
+                '" y="' +
+                (y + h / 2) +
+                '" font-size="78" fill="white" stroke="#173e38" stroke-width="12" paint-order="stroke">№' +
+                (j + 1) +
+                (dims ? " · " + n : "") +
+                "</text>"
+              : "") +
+            "</g>";
+        }
+        let left = plan
+          ? Math.min(0, ...items.map((m) => m.x - (m.a === 2 ? sizeOf(m).d : 0)))
+          : 0;
+        if(plan){
+          const right=s.wall0||span(0);
+          max=Math.max(max,right);deep=Math.max(deep,s.wall1,s.wall2);
+          for(const [a,x,y,X,Z] of [[0,0,0,right,0],[1,0,0,0,s.wall1],[2,right,0,right,s.wall2]]){
+            if(!s["wall"+a])continue;
+            out+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Z+'" stroke="'+(used(a)>s["wall"+a]?'#b34030':'#123e36')+'" stroke-width="22"/>';
+          }
+        }
+        view.insertAdjacentHTML(
+          "afterbegin",
+          '<svg viewBox="' +
+            (left - 180) +
+            " -170 " +
+            (max - left + 360) +
+            " " +
+            (deep + 410) +
+            '">' +
+            out +
+            "</svg>",
+        );
+        $("hint").textContent =
+          (!renderer ? "3D недоступно · " : "") +
+          (plan ? "План · "+[s.wall0,s.wall1,s.wall2].map((v,j)=>walls[j]+" "+used(j)+(v?" / "+v:"")).join(" · ")+" мм" : walls[s.m[i].a] + " · " + max + " мм");
+        return;
+      }
+      let currentKey = JSON.stringify([s, i, openDoors]);
+      if (cacheKey !== currentKey) {
+        cacheKey = currentKey;
+        if (scene)
+          scene.traverse((q) => {
+            q.geometry?.dispose();
+            q.material?.dispose();
+          });
+        scene = new T.Scene();
+        scene.add(new T.HemisphereLight(0xffffff, 0xe5d7c2, 1.95));
+        let light = new T.DirectionalLight(0xfff6ed, 2);
+        light.position.set(-3, 6, 4);
+        scene.add(light);
+        let root = new T.Group();
+        scene.add(root);
+        for (let m of items) {
+          let {h,d,v,r}=sizeOf(m),Y=b+h+t,U=A-l-v;
+          let { w, n, j, k, high, up } = m,
+            q = new T.Group();
+          root.add(q);
+          q.position.set(m.x, 0, m.z);
+          q.rotation.y = -m.angle;
+          if (m.angle) q.scale.z = -1;
+          const dark = "#283233",
+            metal = "#acb4b3";
+          function box(x, y, z, L, B, D, col) {
+            let mesh = new T.Mesh(
+              new T.BoxGeometry(L, B, D),
+              new T.MeshStandardMaterial({ color: col, roughness: 0.69 }),
+            );
+            mesh.position.set(x + L / 2, y + B / 2, z + D / 2);
+            mesh.userData.j = j;
+            q.add(mesh);
+            return mesh;
+          }
+          function cabinet(y, H, D, face, N, drawers = false, bare = false) {
+            box(0, y, 0, 16, H, D, c[2]);
+            box(w - 16, y, 0, 16, H, D, c[2]);
+            box(16, y, 0, w - 32, 16, D, c[2]);
+            box(16, y + H - 16, 0, w - 32, 16, D, c[2]);
+            box(16, y, 0, w - 32, H, 4, c[2]);
+            for (let a = 1; a <= (drawers ? N - 1 : N); a++)
+              box(
+                16,
+                y + (a * H) / (drawers ? N : N + 1),
+                5,
+                w - 32,
+                16,
+                D - 20,
+                c[2],
+              );
+            if (openDoors || bare) return;
+            let cols = drawers ? 1 : w > 600 ? 2 : 1,
+              split=k===6 && y===b, rows = drawers ? Math.max(1, N) : split?2:1;
+            for (let a = 0; a < cols; a++)
+              for (let z = 0; z < rows; z++) {
+                let L = w / cols,
+                  B = split?(z?H-h-t:h+t):H / rows,
+                  x = L * a,
+                  yy = y + (split?h+t:B) * z;
+                box(x + 2, yy + 2, D, L - 4, B - 4, 18, face);
+                if (s.handle)
+                  box(
+                    x + L / 2 - 65,
+                    yy + (y === b && !(split&&z) ? B - 53 : 40),
+                    D + 19,
+                    130,
+                    10,
+                    24,
+                    dark,
+                  );
+              }
+          }
+          if(k!==5||!m.fr9)box(2, 0, 35, w - 4, b, d - 85, dark);
+          if(k===5&&m.fr9){
+let f=m.fr9;box(f.left,0,0,f.w,f.h,f.d-20,metal);box(f.left,0,f.d-20,f.w,f.h,20,f.mode===2?s.c[0]:metal);
+if(f.h>1200)box(f.left,f.h*.35,f.d,f.w,4,1,dark)
+}else if (k === 5) {
+            box(0, b, 0, w, A - b, d, metal);
+            box(2, b, d, w - 4, 660, 25, metal);
+            box(2, b + 668, d, w - 4, A - b - 668, 25, metal);
+            box(20, b + 730, d + 26, 14, 360, 22, dark);
+          } else if (k === 3 || k === 4) {
+            box(0, b, 0, w, h, d + 16, k === 3 ? dark : m.face||c[0]);
+            box(22, b + h - 96, d + 16, w - 44, 76, 5, metal);
+            box(50, b + h - 140, d + 21, w - 100, 18, 22, dark);
+            if(k===3){
+              box(40,b+144,d+17,w-80,h-260,6,"#41484a");
+              if(!openDoors){
+                box(2,b+2,d+17,w-4,116,18,c[0]);
+                if(s.handle)box(w/2-65,b+67,d+35,130,10,24,dark);
+              }
+            }
+          } else
+            cabinet(
+              b,
+              high ? A - b : h,
+              d,
+              m.face||c[0],
+              [0, 1, 6, 7].includes(k) ? n : 0,
+              k === 1,
+              k === 7,
+            );
+          if (!high) box(0, b + h, -topSize().rear, w, t, topSize().depth, c[3]);
+          if (k === 2) {
+            box(50, Y, 85, w - 100, 5, d - 120, metal);
+            box(70, Y + 5, 105, w - 140, 3, d - 160, "#737f80");
+            box(w / 2 - 12, Y, 47, 24, 255, 24, dark);
+            box(w / 2 - 12, Y + 240, 47, 24, 18, 170, dark);
+          }
+          if (k === 3) {
+            box(22, Y, 40, w - 44, 9, d - 60, "#171c21");
+            for (let x of [0.26, 0.74])
+              for (let z of [0.3, 0.74]) {
+                let ring = new T.Mesh(
+                  new T.RingGeometry(
+                    Math.min(w, d) * 0.15 - 4,
+                    Math.min(w, d) * 0.15,
+                    40,
+                  ),
+                  new T.MeshBasicMaterial({ color: metal }),
+                );
+                ring.rotation.x = -Math.PI / 2;
+                ring.position.set(w * x, Y + 10, d * z);
+                ring.userData.j = j;
+                q.add(ring);
+              }
+          }
+          if (up) {
+            w=widthUp(m);cabinet(U, v, r, c[1], shelfUp(m));
+            if (l) cabinet(U + v, l, d, c[1], 0);
+            if (s.led) box(0, U - 8, r - 30, w, 8, 20, "#ffe6a0");
+          }
+          if (i === j) {
+            q.updateMatrixWorld(true);
+            let line = new T.BoxHelper(q, 0xe69743);
+            root.add(line);
+          }
+        }
+        cachedBounds = new T.Box3().setFromObject(root);
+      }
+      let bounds = cachedBounds,
+        center = bounds.getCenter(new T.Vector3()),
+        size = bounds.getSize(new T.Vector3());
+      let scale =
+        (Math.max(
+          (size.x * Math.abs(Math.cos(yaw)) +
+            size.z * Math.abs(Math.sin(yaw))) /
+            W,
+          (size.y * Math.cos(pitch) +
+            (size.z * Math.abs(Math.cos(yaw)) +
+              size.x * Math.abs(Math.sin(yaw))) *
+              Math.sin(pitch)) /
+            H,
+        ) *
+          1.17) /
+        zoom;
+      cam = new T.OrthographicCamera(
+        (-W / 2 - dx) * scale,
+        (W / 2 - dx) * scale,
+        (H / 2 + dy) * scale,
+        (-H / 2 + dy) * scale,
+        1,
+        500000,
+      );
+      cam.position
+        .set(
+          Math.sin(yaw) * Math.cos(pitch),
+          Math.sin(pitch),
+          Math.cos(yaw) * Math.cos(pitch),
+        )
+        .multiplyScalar(200000)
+        .add(center);
+      cam.lookAt(center);
+      renderer.setSize(W, H, false);
+      renderer.render(scene, cam);
+      $("hint").textContent =
+        (dims
+          ? Math.round(size.x) +
+            " × " +
+            Math.round(size.z) +
+            " × " +
+            A +
+            " мм · "
+          : "") +
+        (W < 650
+          ? "Один палец — поворот, два — масштаб и сдвиг"
+          : "Вращение мышью · ПКМ сдвиг · колесо масштаб");
+    }
+    let drag, pinch;
+    const touches = new Map();
+    function gesture() {
+      let [[x, y], [u, v]] = [...touches.values()];
+      return {
+        x: (x + u) / 2,
+        y: (y + v) / 2,
+        d: Math.max(1, Math.hypot(x - u, y - v)),
+        zoom,
+        dx,
+        dy,
+      };
+    }
+    view.oncontextmenu = (e) => e.preventDefault();
+    view.onpointerdown = (e) => {
+      if (mode || !renderer) return;
+      view.setPointerCapture(e.pointerId);
+      touches.set(e.pointerId, [e.clientX, e.clientY]);
+      if (touches.size > 1) {
+        drag = null;
+        pinch = gesture();
+        return;
+      }
+      drag = [e.clientX, e.clientY, e.button, yaw, pitch, dx, dy];
+    };
+    view.onpointermove = (e) => {
+      if (touches.has(e.pointerId))
+        touches.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pinch && touches.size >= 2) {
+        let pos = gesture();
+        zoom = Math.max(0.35, Math.min(5, (pinch.zoom * pos.d) / pinch.d));
+        dx = pinch.dx + pos.x - pinch.x;
+        dy = pinch.dy + pos.y - pinch.y;
+        draw();
+        return;
+      }
+      if (!drag || !e.buttons) return;
+      let [x, y, k, a, b, u, v] = drag,
+        X = e.clientX - x,
+        Y = e.clientY - y;
+      if (k) {
+        dx = u + X;
+        dy = v + Y;
+      } else {
+        yaw = a + X * 0.008;
+        pitch = Math.max(0.01, Math.min(1.56, b + Y * 0.006));
+      }
+      draw();
+    };
+    view.onpointerup = (e) => {
+      touches.delete(e.pointerId);
+      pinch = null;
+      if (mode || !drag) return;
+      let [x, y] = drag;
+      drag = null;
+      if (Math.hypot(e.clientX - x, e.clientY - y) > 4) return;
+      let r = view.getBoundingClientRect(),
+        ray = new T.Raycaster();
+      ray.setFromCamera(
+        { x: ((x - r.x) / r.width) * 2 - 1, y: 1 - ((y - r.y) / r.height) * 2 },
+        cam,
+      );
+      let hit = ray
+        .intersectObjects(scene.children, true)
+        .find((o) => o.object.isMesh);
+      if (hit) choose(hit.object.userData.j);
+    };
+    view.onpointercancel = (e) => {
+      touches.delete(e.pointerId);
+      drag = pinch = null;
+    };
+    view.onwheel = (e) => {
+      if (!mode) {
+        e.preventDefault();
+        zoom = Math.max(0.35, Math.min(5, zoom * Math.exp(-e.deltaY * 0.001)));
+        draw();
+      }
+    };
+    new ResizeObserver(draw).observe(view);
+
+    function topPlan(){
+      const rows=[],bins=[],errors=[],depth=topSize().depth;
+      let serial=0;
+      for(let a=0;a<walls.length;a++){
+        let line=[];
+        function finish(){
+          if(!line.length)return;
+          const name=walls[a]+" · №"+(line[0].j+1), total=line.reduce((v,m)=>v+m.w,0);
+          let start=0, offset=0;
+          while(start<line.length){
+            let end=start,len=0;
+            while(end<line.length && len+line[end].w<=s.stock)len+=line[end++].w;
+            if(end===start){
+              errors.push(name+" · модуль №"+(line[start].j+1)+" шире заготовки. Нужен ручной подбор.");
+              break;
+            }
+            rows.push({ids:line.slice(start,end).map(m=>m.j),id:++serial,name,len,offset,end:offset+len,joint:offset+len<total,after:line[end-1].j+1});
+            offset+=len;start=end;
+          }
+          line=[];
+        }
+        for(const m of layout().filter(m=>m.a===a)){if(m.high||(line.length&&sizeOf(line.at(-1)).h!==sizeOf(m).h))finish();if(!m.high)line.push(m)}
+        finish();
+      }
+      if(rows.length&&topSize().invalid)errors.push("Заготовка слишком узкая");
+      for(const r of [...rows].sort((a,b)=>b.len-a.len)){
+        let bin=bins.filter(b=>b.left>=r.len+4).sort((a,b)=>a.left-b.left)[0];
+        if(!bin){bin={left:s.stock,items:[]};bins.push(bin)}
+        bin.left-=r.len+(bin.items.length?4:0);bin.items.push(r);r.board=bins.indexOf(bin)+1;
+      }
+      return {rows,bins,errors,depth};
+    }
+    function topReport(){
+      const {rows,bins,errors,depth}=topPlan();
+      if(errors.length)return "<h3>Столешница · расчёт не завершён</h3><p>"+errors.join("<br>")+"</p>";
+      if(!rows.length)return "<p>Нет участков столешницы.</p>";
+      return "<h3>Столешница · заготовок "+bins.length+" · стыков по длине "+rows.filter(r=>r.joint).length+"</h3>"+
+        "<p>"+s.stock+" × "+(s.limit||depth)+" × "+s.t+" мм. Стыки по границам модулей. Проверьте опоры и расстояния до вырезов. Углы считаются отдельными рядами.</p>"+
+        table([["Часть","Ряд и первый модуль","Длина × глубина","Стык от начала ряда","Заготовка"],
+          ...rows.map(r=>[r.id,r.name,r.len+" × "+depth,r.joint?r.end+" мм · после №"+r.after:"—",r.board])])+
+        table([["Заготовка","Части","Длины, мм","Свободно до торцовки, мм"],...bins.map((b,j)=>[j+1,b.items.map(r=>r.id).join(", "),b.items.map(r=>r.len).join(" + "),b.left])])+
+        "<p>Между частями оставлено 4 мм на пропил. Стоимость по полным заготовкам. Соединение — "+(s.tie?"стяжки":"прямая планка")+", открытые торцы — "+(s.edge?"кромка в цвет":"торцевая планка")+". Эти работы и комплектующие в цену не включены.</p>";
+    }
+    function topEdit(){
+      return "<h2>Столешница</h2><div class='row'>"+[3000,3050,4000,4100].map(n=>btn(n,"s.stock="+n+";refresh()",s.stock===n)).join("")+"</div>"+
+      fields.filter(([k])=>["stock","limit","front","rear","t"].includes(k)).map(([k,a,b,n])=>input(n,s,k,a,b)).join("")+
+      "<h3>Стык по длине</h3>"+btn("Планка","s.tie=false;refresh()",!s.tie)+btn("Стяжки","s.tie=true;refresh()",s.tie)+
+      "<h3>Открытые торцы</h3>"+btn("Планка","s.edge=false;refresh()",!s.edge)+btn("Кромка в цвет","s.edge=true;refresh()",s.edge)+topInfo()+btn("Схема и закупка","report(7)");
+    }
+    let chipCache;
+    function chipPlan(parts){
+      const signature=JSON.stringify([s.format,s.trim,s.kerf,s.grain,parts.filter(p=>p[2]==="ЛДСП")]);
+      if(chipCache?.signature!==signature)chipCache={signature,result:cuts(parts,"ЛДСП",true)};
+      return chipCache.result;
+    }
+    function summary(data){
+      let {chip,area,top}=data;
+      if(!chip)return "<h3>ЛДСП · деталь больше листа. Итог недоступен.</h3>";
+      let [L,B]=formats[s.format],gross=chip.count*L*B/1e6;
+      return "<h3>ЛДСП · "+chip.count+" целых листов</h3>"+
+        table([["Формат, мм","Детали, м²","Закупка, м²","Разница, м²","Заполнение"],
+        [L+" × "+B,area.toFixed(3),gross.toFixed(3),(gross-area).toFixed(3),gross?(100*area/gross).toFixed(1)+"%":"—"]])+
+        "<p>Разница включает пропилы и обрезки. К оплате все листы целиком. Подрезка "+s.trim+" мм с каждой стороны, пропил "+s.kerf+" мм. "+(s.grain?"Без поворота по первой стороне.":"Разрешён поворот деталей.")+"</p>";
+    }
+    function extras(parts){
+      let edge=0,light=0;
+      const lines=parts.map(([id,n,a,x,y,count],index)=>{
+        if(a!=="ЛДСП")return null;
+        const key="e"+index,token=[id,n,x,y,count].join("|");
+        let mask=s.edges?.[token]??1;
+        let length=((mask&1?x:0)+(mask&2?x:0)+(mask&4?y:0)+(mask&8?y:0))*count;
+        edge+=length;
+        return {id,n,x,y,count,mask,token,length,index}
+      }).filter(Boolean);
+      if(s.led)light=layout().filter(m=>m.up).reduce((v,m)=>v+widthUp(m),0);
+      return {edge:edge/1000,light:light/1000,lines}
+    }
+    function edgeChange(index,bit){
+      let r=extras(calc().parts).lines.find(v=>v.index===index);
+      s.edges={...s.edges,[r.token]:r.mask^bit};
+      const scroll=$("paper").scrollTop,outer=$("modal").scrollTop;
+      refresh();report(8);$("paper").scrollTop=scroll;$("modal").scrollTop=outer;
+    }
+    function edgeReport(data){
+      return "<p>ЛДСП · по умолчанию одна сторона первой длины. Отметьте стороны для всех одинаковых деталей строки. После смены размеров или номера проверьте заново. Толщина кромки из размеров не вычтена.</p><h3>"+data.extra.edge.toFixed(3)+" м · "+money(data.extra.edge*s.edgeRate)+"</h3>"+
+      "<table><tr><th>Модуль</th><th>Деталь × шт.</th><th>Д1</th><th>Д2</th><th>Ш1</th><th>Ш2</th><th>мм</th></tr>"+
+      data.extra.lines.map(r=>"<tr><td>"+r.id+"</td><td>"+esc(r.n)+" "+r.x+" × "+r.y+" · "+r.count+" шт.</td>"+[1,2,4,8].map(bit=>"<td>"+btn(r.mask&bit?"✓":"–","edgeChange("+r.index+","+bit+")",!!(r.mask&bit))+"<span class='printmark'>"+(r.mask&bit?"✓":"–")+"</span></td>").join("")+"<td>"+r.length+"</td></tr>").join("")+"</table>";
+    }
+    function hardware(){
+      return "<h2>Комплектация</h2><p>Свои наименования и ставки для закупки. Геометрию присадки и вычеты ящиков нужно сверять по паспорту выбранной системы.</p>"+
+      ["Петля","Направляющие","Ручка"].map((n,j)=>"<h3>"+n+"</h3>"+input("Артикул",s,"sku"+j,0,0,"text")+input(j===1?"₽ за пару":"₽ за шт.",s.p,j+4,0,1e7)).join("")+
+      input("Установить ручки",s,"handle",0,1,"checkbox")+input("Подсветка",s,"led",0,1,"checkbox")+input("Подсветка, ₽/м",s,"lightRate",0,1e7)+input("Кромка с работой, ₽/м",s,"edgeRate",0,1e7)+btn("Указать стороны кромки","report(8)")+
+      "<p>Длина подсветки принята по ширине верхних модулей. Ставки по умолчанию нулевые.</p>";
+    }
+    function pricing9(){
+return "<h3>Сушилки с поддоном</h3><p>Цена за комплект. Пустое поле означает, что ставка не задана. 0 — включено в другие работы.</p>"+[1,2].map(j=>'<label>'+j+' яр. · ₽<input type="number" min="0" max="10000000" placeholder="Нет ставки" value="'+(s["rack"+j]??"")+'" onchange="setRate9(\'rack'+j+'\',this)"></label>').join("")+
+"<h3>Коэффициент кухни</h3><p>Заменяет общую наценку. Пустое поле сохраняет наценку проекта. Для наценки 35% укажите 1,35.</p>"+["Без света","Со светом"].map((n,j)=>'<label>'+n+'<input type="number" step="0.01" min="0" max="100" placeholder="'+(1+s.p[10]/100).toFixed(2)+'" value="'+(s["mult"+j]??"")+'" onchange="setRate9(\'mult'+j+'\',this)"></label>').join("")
+}
+function setRate9(k,el){if(!el.checkValidity())return el.reportValidity();if(el.value==="")delete s[k];else s[k]=+el.value;refresh();if($("modal").open)report(3)}
+function orderEdit(){
+      let a=calc();
+      return "<h2>Заказ</h2>"+input("Номер",s,"orderNo",0,0,"text")+input("Клиент",s,"client",0,0,"text")+input("Проект",s,"name",0,0,"text")+
+        '<div class="row">'+stages.map((v,j)=>btn(v,"s.stage="+j+";refresh()",s.stage===j)).join("")+"</div>"+
+        input("Монтаж, ₽",s,"install",0,1e7)+input("Скидка, %",s,"discount",0,100)+
+        (a.valid?table([["Себестоимость",money(a.cost)],["До скидки",money(a.before)],["К оплате",money(a.total)],["Разница",money(a.total-a.cost)],["Маржа",a.total?((a.total-a.cost)*100/a.total).toFixed(1)+"%":"—"]]):"<p>"+(a.missing.join(", ")||"Проверьте размеры.")+"</p>")+
+        (a.valid&&a.total<a.cost?"<b>Цена ниже себестоимости</b>":"")+
+        "<p>Тестовый расчёт. Проверьте ставки кромки и света. Техника и часть крепежа не учтены. Копии с ценами сохраняются только в этом браузере.</p>"+
+        btn("Сохранить копию","snapshotOrder()")+btn("КП / PDF","report(2)")+archiveList();
+    }
+    function archive(){
+      try{return JSON.parse(localStorage["ki.11.orders"]||"[]").filter(v=>v&&v.project&&typeof v.when==="string")}catch{return []}
+    }
+    function snapshotOrder(){
+      try{
+        let a=calc(),items=archive();
+        items.unshift({project:JSON.parse(JSON.stringify(s)),when:new Date().toLocaleString("ru"),total:a.valid?a.total:null});
+        localStorage["ki.11.orders"]=JSON.stringify(items);
+        refresh()
+      }catch{alert("Сохранить копию не удалось. Скачайте JSON через раздел «Проект».")}
+    }
+    function archiveList(){
+      return "<h3>Сохранённые варианты</h3>"+(archive().map((v,j)=>filterStage!==-1&&v.project.stage!==filterStage?"":"<p>"+esc(v.when)+" · "+esc(v.project.name)+" · "+esc(v.project.orderNo||"")+" · "+esc(stages[v.project.stage]||"")+" · "+(v.total===null?"—":money(v.total))+" "+btn("Открыть копию","restoreOrder("+j+")")+"</p>").join("")||"<p>Пока нет копий. Сохраните вариант во вкладке «Заказ».</p>")
+    }
+    function restoreOrder(j){
+      try{s=validate(archive()[j].project);i=0;tab=6;refresh();$("modal").close()}catch{alert("Не удалось открыть проект")}
+    }
+
+    function calc() {
+      let parts = [],
+        q = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+        warnings = [],
+        { h, d, b, t, g, v, r, l } = s;
+      for (let m of layout()) {
+        let {h,d,v,r}=sizeOf(m);
+        let { k, j, w, n, high, up } = m,
+          id = j + 1;
+        function part(name, a, x, y, count = 1) {
+          if (!count) return;
+          if(a!==2){x=Math.round(x);y=Math.round(y)}
+          parts.push([id, name, rates[a].split(",")[0], x, y, count]);
+          q[a] += (x * y * count) / 1e6;
+        }
+        function cab(tag, H, D, N, drawers = false, bare = false) {
+          const back=tag==="Верх"?back11(w,H,D,mode11(m,s.ui.back)):null;
+          if(back)D=back.depth;
+          let cols = w > 600 ? 2 : 1;
+          part(tag + " бок", 0, H, D, 2);
+          part(tag + " горизонт", 0, w - 32, D, 2);
+          part(tag + " задник", 2, back?.width??w-4, back?.height??H-4);
+          if (drawers) {
+            let z = Math.max(1, N);
+            part("Фасад ящика", 1, w - 4, H / z - 4, z);
+            part("Бок ящика", 0, D - 60, Math.max(50, H / z - 80), 2 * z);
+            part("Стенка ящика", 0, w - 90, Math.max(50, H / z - 80), 2 * z);
+            part("Дно ящика", 2, w - 58, D - 60, z);
+            q[5] += z;
+            if (s.handle) q[6] += z;
+            if (H / z < 140) warnings.push("№" + id + " · малая высота ящиков");
+          } else {
+            part(tag + " полка", 0, w - 32, D - 25, N);
+            if(k===6 && tag==="Низ"){
+              const lower=h+t;
+              for(const height of [lower,H-lower]){
+                part("Пенал · фасад",1,w/cols-4,height-4,cols);
+                q[4]+=cols*Math.max(2,Math.ceil(height/600));
+                if(s.handle)q[6]+=cols;
+              }
+            }else if (!bare) {
+              part(tag + " фасад", 1, w / cols - 4, H - 4, cols);
+              q[4] += cols * Math.max(2, Math.ceil(H / 600));
+              if (s.handle) q[6] += cols;
+            }
+          }
+        }
+        if (k !== 5 && k !== 4 && k !== 3)
+          cab(
+            "Низ",
+            high ? s.h + t + g + s.v + l : h,
+            d,
+            [0, 1, 6, 7].includes(k) ? n : 0,
+            k === 1,
+            k === 7,
+          );
+        if (up) {
+          w=widthUp(m);cab("Верх", v, r, shelfUp(m));
+          if (l) cab("Антресоль", l, d, 0);w=m.w;
+        }
+        if(k===3){
+          part("Духовка · бок",0,h, d,2);
+          part("Духовка · дно",0,w-32,d);
+          part("Духовка · опора",0,w-32,d);
+          part("Нижний ящик · фасад",1,w-4,116);
+          part("Нижний ящик · бок",0,d-60,75,2);
+          part("Нижний ящик · стенка",0,w-90,75,2);
+          part("Нижний ящик · дно",2,w-58,d-60);
+          q[5]++;
+          if(s.handle)q[6]++;
+          warnings.push("№"+id+" · условный короб духовки. Проверьте нишу, опоры и вентиляцию по модели техники.");
+        }
+        
+        q[7] += w / 1000;
+        if ([3, 4, 5].includes(k) && w !== 600)
+          warnings.push("№" + id + " · проверьте ширину техники");
+        if (k === 2 && w < 500)
+          warnings.push("№" + id + " · проверьте габариты мойки");
+        if (k === 3 && up && s.h+s.g+s.v-v-h < 650)
+          warnings.push(
+            "№" + id + " · сверьте высоту вытяжки с паспортом техники",
+          );
+        if ([2, 3, 4, 5].includes(k) && d < 550)
+          warnings.push("№" + id + " · проверьте глубину встраивания");
+      }
+      if(topSize().invalid && runs().length) warnings.push("Недостаточная глубина заготовки столешницы");
+      if(runs().some(r=>r.len>s.stock)) warnings.push("Требуется стык столешницы. Проверьте вырезы и опоры.");
+      if (s.m.some((m) => [1, 2].includes(m.a)))
+        warnings.push("Проверьте угловые стыки, доборы и открывание фасадов");
+      const area=q[0],chip=chipPlan(parts),top=topPlan();
+      if(!top.errors.length)for(let row of top.rows)parts.push([row.id,"Столешница · "+row.name,"Столешница",row.len,top.depth,1]);
+      if(!chip)warnings.push("Деталь ЛДСП больше листа. Пересмотрите размеры.");
+      warnings.push(...top.errors);
+      let valid=!!chip&&!top.errors.length;
+      q[0]=chip?.count||0;
+      q[3]=top.bins.length;
+      for(const r of catalog){
+        if(s.basket[r[3]]===undefined)continue;
+        const role=role8(r);
+        if(role===1||role===2){
+          const mat=role===1?"Фасад":"ХДФ",packed=cuts(parts,mat,true);
+          if(!packed){valid=false;warnings.push(mat+" · деталь больше листа")}
+          q[role]=packed?.count||0
+        }
+        if(role===0&&s.format!==0||role===3&&(s.stock!==4100||s.limit!==600||!r[1].endsWith("×"+s.t+" мм"))){
+          valid=false;warnings.push("Размер заготовки не соответствует "+r[3]+". Выберите материал заново.")
+        }
+      }
+      const prices=[...s.p];
+      prices[0]=sheetRate(s.format);
+      prices[3]=s.topPrice??Math.round(s.p[3]*s.stock*(s.limit||top.depth)/1e6);
+      let cost = q.reduce((sum, x, j) => sum + x * prices[j], 0);
+      const sawing=q[0]*s.sawFee;
+      const extra=extras(parts);cost+=sawing+s.install+extra.edge*s.edgeRate+extra.light*s.lightRate;
+      extra.edgePrice=s.edgeRate;const cart=cartLines(q,extra);
+      for(const item of cart){
+        if(item.role===10){cost+=item.qty*(item.rate-extra.edgePrice);extra.edgePrice=item.rate}
+        else if(item.role>=0){cost+=item.qty*(item.rate-prices[item.role]);prices[item.role]=item.rate}
+        else cost+=item.rate*item.qty;
+      }
+      const geometryValid=valid;const racks=[1,2].map(j=>({name:"Сушилка с поддоном · "+j+" яр.",qty:layout().filter(m=>m.up&&m.dry===j).length,rate:s["rack"+j]})).filter(x=>x.qty);
+const missing=racks.filter(x=>x.rate===undefined).map(x=>"Нет ставки · "+x.name);
+warnings.push(...missing);
+for(let x of racks)cost+=x.qty*(x.rate??0);
+const mult=s[s.led?"mult1":"mult0"]??(1+s.p[10]/100);
+const before=missing.length?null:cost*mult,total=missing.length?null:before*(1-s.discount/100);
+if(missing.length)valid=false;
+      const base10={geometryValid,racks,missing,mult,cart,valid,chip,area,top,prices,parts,q,cost,total,before,sawing,warnings,extra};
+let new10=estimate10(base10),old10={cost,total,valid};
+return {...base10,old10,new10,...(choice10(0)?{...new10,missing:new10.errors,warnings:[...warnings,...new10.errors]}:{})};
+    }
+    function cuts(parts,mat,raw=false,format=s.format) {
+      const chip=mat==="ЛДСП",[L,B]=chip?formats[format]:[2800,mat==="Фасад"&&catalog.some(r=>role8(r)===1&&s.basket[r[3]]!==undefined)?1220:2070],margin=chip?s.trim:0,K=chip?s.kerf:4,locked=chip&&s.grain;
+      let sheets = [],
+        pieces = [];
+      for (let [src,[id, n, a, x, y, count]] of parts.entries())
+        if (a === mat)
+          while (count--) pieces.push([id,n,locked?x:Math.max(x,y),locked?y:Math.min(x,y),src,x,y]);
+      function pack(sort,criterion){
+        const boards=[],placed=[];
+        for(const [id,n,W,H,src,ox,oy] of [...pieces].sort(sort)){
+          let best=null;
+          if(W>L-2*margin||H>B-2*margin)return null;
+          for(let j=0;j<=boards.length;j++){
+            if(j===boards.length){
+              if(best)break;
+              boards.push([{x:margin,y:margin,l:L-2*margin+K,b:B-2*margin+K}]);
+            }
+            for(const f of boards[j])for(let [w,h] of (locked?[[W,H]]:[[W,H],[H,W]])){
+              let u=f.l-w-K,v=f.b-h-K;
+              if(u<0||v<0)continue;
+              if(s.straight11&&((u>0&&u<K)||(v>0&&v<K)))continue;
+              let score=[Math.min(u,v)*10000+Math.max(u,v),f.l*f.b-w*h,(f.y+h)*10000+f.x][criterion];
+              if(!best||best.score>score)best={score,j,x:f.x,y:f.y,w,h,slot:f};
+            }
+          }
+          if(!best)return null;
+          const {j,x,y,w,h}=best,X=x+w+K,Y=y+h+K,free=[];
+          placed.push({id,n,j,x,y,w,h,src,ox,oy});
+          if(s.straight11){
+ let f=best.slot,u=f.l-w-K,v=f.b-h-K;
+ boards[j]=boards[j].filter(z=>z!==f);
+ let vert=criterion===1?u<v:u>=v;
+ placed[placed.length-1].split11={vertical:vert,sw:f.l-K,sh:f.b-K};
+ if(u>K)boards[j].push({x:X,y,l:u,b:vert?f.b:h+K});
+ if(v>K)boards[j].push({x,y:Y,l:vert?w+K:f.l,b:v});
+ continue
+}
+          for(const f of boards[j]){
+            const R=f.x+f.l,D=f.y+f.b;
+            if(R<=x||D<=y||X<=f.x||Y<=f.y){free.push(f);continue}
+            if(f.x<x) free.push({...f,l:x-f.x});
+            if(f.y<y) free.push({...f,b:y-f.y});
+            if(X<R) free.push({...f,x:X,l:R-X});
+            if(Y<D) free.push({...f,y:Y,b:D-Y});
+          }
+          boards[j]=free.filter((f,i)=>!free.some((g,k)=>i!==k&&g.x<=f.x&&g.y<=f.y&&g.x+g.l>=f.x+f.l&&g.y+g.b>=f.y+f.b&&(k<i||g.l*g.b>f.l*f.b)));
+        }
+        return {count:boards.length,placed,L,B,K,margin};
+      }
+      let optimum;
+      for(let order of [(a,b)=>b[2]*b[3]-a[2]*a[3],(a,b)=>b[2]-a[2],(a,b)=>b[3]-a[3]]){
+        for(let criterion of [0,1,2]){
+          let result=pack(order,criterion);
+          if(!result)return raw?null: "<p>Не удалось разместить детали с заданными припусками. Проверьте формат и пропил.</p>";
+          if(!optimum||result.count<optimum.count)optimum=result;
+          if(pieces.length>200)break;
+        }
+        if(pieces.length>200)break;
+      }
+      if(raw)return optimum;
+      let num11=0;for(let {id,n,j,x,y,w,h} of optimum.placed){
+        const sheet=sheets[j]??={html:""};
+        sheet.x=x;sheet.y=y;
+        sheet.html +=
+          '<div style="left:' +
+          sheet.x * 100 / L +
+          "%;top:" +
+          sheet.y * 100 / B +
+          "%;width:" +
+          w * 100 / L +
+          "%;height:" +
+          h * 100 / B +
+          '%">№' + (++num11) + ' · М' +
+          id +
+          " " +
+          n +
+          " " +
+          w +
+          "×" +
+          h +
+          "</div>";
+
+
+      }
+      return (
+        "<h3>"+mat+" · "+L+" × "+B+" мм</h3><p>Пропил "+K+" мм · торцовка "+margin+" мм · листов " +
+        sheets.length +
+        ". Предварительно. "+(locked?"Поворот запрещён.":"Допускается поворот.")+" Без вычета кромки.</p>" +
+        sheets
+          .map(
+            (s, j) =>
+              "Лист " + (j + 1) + '<div class="sheet" style="aspect-ratio:'+L+'/'+B+'">' + s.html + "</div>",
+          )
+          .join("")
+      );
+    }
+    const table = (rows) =>
+      "<table>" +
+      rows
+        .map(
+          (row) =>
+            "<tr>" +
+            row.map((v) => "<td>" + esc(v) + "</td>").join("") +
+            "</tr>",
+        )
+        .join("") +
+      "</table>";
+    function saveFile(name, content) {
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([content], { type: "application/octet-stream" }),
+      );
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    }
+    function csv() {
+      saveFile(
+        "kitchen.csv",
+        "\ufeff" +
+          [...$("paper").querySelectorAll("tr")]
+            .map((row) => [...row.cells].map((c) => {
+              let v=c.textContent;
+              if(/^[=+@-]/.test(v))v="'"+v;
+              return '"'+v.replaceAll('"','""')+'"'
+            }).join(";"))
+            .join("\r\n"),
+      );
+    }
+    async function loadFile(file) {
+      try {
+        let tmp = validate(JSON.parse(await file.text()));
+        s = tmp;
+        i = 0;
+        refresh();
+        modal.close();
+      } catch {
+        alert("Нужен JSON этого редактора");
+      }
+    }
+    function report(a) {
+      const data=calc(),labels=rates.slice();
+      labels[0]="ЛДСП "+formats[s.format].join(" × ")+", лист";labels[3]="Столешница, заготовка";
+      for(const z of data.cart)if(z.role>=0&&z.role<10)labels[z.role]=labels[z.role].replace("м²","лист")+" · "+z.name;let { parts, q, cost, total, warnings,prices } = data,
+        title = [
+          "Проект",
+          "Закупка",
+          "Предварительный заказ",
+          "Прайс",
+          "Деталировка, мм",
+          "Раскрой",
+          "Проверка проекта","Столешница","Кромка · стороны",
+        ][a];
+      let html = "<h2>" + title + "</h2>"+(data.cart.length&&a===1?"<p>В проекте есть позиции из демонстрационного каталога. Проверьте цены.</p>":""),
+        note =
+          "<p>Предварительная модель. Петли рассчитаны по высоте створки, минимум две. Под духовкой принят ящик. Тестовые цены. Кромка и свет по ставкам из «Фурнитуры». Техника, мойка, отходы фасадов и ХДФ и часть крепежа не включены. Размеры и состав деталей требуют проверки технологом до производства.</p>";
+      $("modal").className="";
+      if(a===9)html='<h2>Развёртки стен · '+esc(s.name)+'</h2><div style="position:relative;height:55vh">'+elevations()+'</div>';
+      if(a===10)html='<h2>Ведомость поставщику</h2>'+table(supplierText().split("\n").map(line=>[line]));
+      if (a === 0)
+        html +=
+          input("Название", s, "name", 0, 0, "text") +
+          '<p>Последний проект сохраняется в браузере. Для отдельной копии скачайте JSON.</p><div class="row">' +
+          btn(
+            "Скачать JSON",
+            "saveFile('kitchen.json',JSON.stringify(s,null,2))",
+          ) +
+          btn(
+            "Новый проект",
+            "s=sample();s.m=[unit(0,600)];i=0;refresh();modal.close()",
+          ) +
+          btn("Ряд 4000", "s=demo();i=0;refresh();modal.close()")+
+          btn("Ряд 3400", "s=demo(true);i=0;refresh();modal.close()") +
+          '</div><h3>Открыть JSON</h3><input type="file" accept=".json" style="max-width:100%" onchange="loadFile(this.files[0])">';
+      if (a === 1)
+        html +=
+          table([
+            ["Позиция", "Кол-во", "Ставка", "Сумма"],
+            ...q.map((x, j) => [
+              labels[j]+(j>=4&&j<=6&&s["sku"+(j-4)]?" · "+s["sku"+(j-4)]:""),
+              +x.toFixed(3),
+              money(prices[j]),
+              money(x * prices[j]),
+            ]),
+            ...data.cart.filter(z=>z.role<0).map(z=>[z.name,z.qty+" "+z.unit,money(z.rate),money(z.qty*z.rate)]),
+            ...data.racks.map(x=>[x.name,x.qty,money(x.rate),money(x.qty*x.rate)]),["Распил",q[0],money(s.sawFee),money(data.sawing)],
+            ["Монтаж",1,money(s.install),money(s.install)],
+            ["Кромка, м "+(data.cart.find(z=>z.role===10)?.name||""),data.extra.edge,money(data.extra.edgePrice),money(data.extra.edge*data.extra.edgePrice)],
+            ["Подсветка, м",data.extra.light,money(s.lightRate),money(data.extra.light*s.lightRate)],
+          ]) +
+          "<h3>Себестоимость " +
+          money(cost) +
+          "</h3><p>Цена после скидки "+money(total)+" · разница "+money(total-cost)+" · маржа "+(total?((total-cost)*100/total).toFixed(1)+"%":"—")+"</p>" +
+          note;
+      if(a===2)html="<h2>Кухонная история · Коммерческое предложение</h2>";
+      if (a === 2 && renderer && !mode)
+        html +=
+          '<img style="width:100%;max-height:310px;object-fit:contain" src="' +
+          renderer.domElement.toDataURL() +
+          '">';
+      if (a === 2)
+        html +=
+          "<h3>" +
+          esc(s.name)+" · "+esc(s.client)+" · № "+esc(s.orderNo) +
+          "</h3>" +
+          table([
+            ["№", "Секция", "Модуль", "Ширина, мм", "Верх"],
+            ...layout().map((m) => [
+              m.j + 1,
+              walls[m.a],
+              types[m.k],
+              m.w,
+              m.up ? "Да" : "—",
+            ]),
+          ]) +
+          "<p>До скидки "+money(data.before)+" · скидка "+s.discount+"%</p><h2>Итого " +
+          money(total) +
+          "</h2><p>Предварительный расчёт. Комплектация, замеры и стоимость подлежат согласованию. Состав техники и мойки уточняется по спецификации.</p>";
+      if (a === 3)
+        html +=btn("Все ставки мастерской · 10","edit10()")+pricing9()+note+"<p>Цена листа и заготовки в рублях. До ручного ввода применяются тестовые ставки за м² × площадь закупаемого формата. После смены формата проверьте цену.</p>"+
+        labels.map((n,j)=>j===0||j===3?input(n,s,j===0?rateKey(s.format):"topPrice",0,1e7).replace('value="undefined"','value="'+prices[j]+'"'):input(n,s.p,j,0,1e7)).join("")+
+        btn("Сбросить цены листа и заготовки","delete s[rateKey(s.format)];delete s.topPrice;refresh();report(3)");
+      if (a === 4)
+        html +=
+          note +
+          table([
+            ["№", "Деталь", "Материал", "Длина", "Ширина", "Шт."],
+            ...parts,
+          ]);
+      if(a===1&&choice10(0))html=bill10(data.new10);if(a===1||a===5)html+=summary(data);
+      if([1,5,7].includes(a))html+=topInfo()+topReport();
+      if([1,2].includes(a)&&!data.valid)html="<h2>Расчёт заблокирован</h2><p>"+warnings.join("<br>")+"</p>";
+      if (a === 5) html += ["ЛДСП","Фасад","ХДФ"].map(mat=>cuts(parts,mat)).join("");
+      if(a===3)html+=btn("Форматы и распил","modal.close();tab=5;refresh()")+btn("Ставки кромки и света","modal.close();tab=7;refresh()");
+      if(a===6)html+=checks(data)+note;
+      if(a===8)html+=edgeReport(data);
+      if(a===4)html=btn("Кромка","report(8)")+html;
+      if(a===2&&choice10(0)&&!rate10(107))html+="<p>Сборка и монтаж по ставке 0 ₽. Проверьте условия комплектации.</p>";if(a===2&&tech().some(x=>x.level===0))html="<h2>Исправьте ошибки до оформления КП</h2>"+checks(data);
+      if(a===5)html=btn("Формат и сравнение цен","modal.close();tab=5;refresh()")+html;
+      if(a===0)html+=btn("Сохранить копию","snapshotOrder();report(0)")+archiveList();
+      $("paper").innerHTML =
+        html +
+        (a !== 0 && a !== 3 ? btn("Печать / PDF", "window.print()") : "") +
+        ([1, 2, 4, 7].includes(a) ? btn("CSV", "csv()") : "");
+      if(!$("modal").open)$("modal").showModal();
+    }
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").open){document.body.classList.remove("focus");go(-1)}});
+    refresh();
+  </script>
+</html>
