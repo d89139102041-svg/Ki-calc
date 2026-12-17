@@ -363,7 +363,7 @@
     .sheet.inactive{display:none}.memo{font-size:12px}
     @media(max-width:760px){.cutlayout{display:flex;flex-direction:column-reverse}}
     @media print{.cutbar{display:none}.cutlayout{display:block}.sheet.inactive{display:block}.full5{height:auto;max-height:none}#board{overflow:visible}#board .sheet{width:100%!important}}
-  .rate10{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 25% 25%;gap:6px;padding:6px 0;border-bottom:1px solid #e3e8e7}#work10 label{display:block;font-size:13px}#work10 input,#work10 select{width:100%;min-width:0;max-width:100%;padding:8px;border:1px solid #bfcac6;border-radius:7px}#work10 summary{cursor:pointer;font-weight:600;padding:12px;background:#eef4f1;margin:4px 0}#work10 footer button{background:#185649;color:white;padding:12px;border-radius:10px}</style>
+  .rate10{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 25% 25%;gap:6px;padding:6px 0;border-bottom:1px solid #e3e8e7}#work10 label{display:block;font-size:13px}#work10 input,#work10 select{width:100%;min-width:0;max-width:100%;padding:8px;border:1px solid #bfcac6;border-radius:7px}#work10 summary{cursor:pointer;font-weight:600;padding:12px;background:#eef4f1;margin:4px 0}#work10 footer button{background:#185649;color:white;padding:12px;border-radius:10px}.labels11{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}.labels11 article{border:1px dashed #444;padding:4mm;break-inside:avoid;overflow-wrap:anywhere;color:#142d29}.labels11 h3,.labels11 p{margin:5px 0}.labels11 strong{font-size:20px}@media print{.labels11{display:block}.labels11 article{display:inline-block;width:48%;vertical-align:top;box-sizing:border-box}dialog:has(.labels11) button{display:none}}</style>
   <header id="bar"></header>
   <main>
     <div class="rail" id="leftRail" aria-label="Материалы и расчёт"></div>
@@ -1236,20 +1236,115 @@ return issues;
       if(!x)return notify5("Нет свободного нижнего модуля такой ширины. Независимый верх пока не подключён.");
       s.m[x.j].upWidth=Math.round(+s.ui.upperNew||600);s.m[x.j].u=true;refresh()
     }
-    function showCut(){
+    let checked11=new Set(),cutStep11=0;
+function items11(raw,a,mat){
+ let masks=new Map(a.extra.lines.map(r=>[r.index,r.mask]));
+ return raw.placed.map((p,index)=>{
+ let mask=masks.get(p.src)??0,rot=p.w!==p.ox,review=rot&&mask!==0&&mask!==15;
+ let key=JSON.stringify([s.name,mat,s.format,s.kerf,s.trim,s.grain,p,mask,choice10(3,1)]);
+ let edge=["Д1","Д2","Ш1","Ш2"].filter((n,k)=>mask&(1<<k)).join(", ")||"—";
+ return {...p,index,key,rot,review,mask,edge}
+ })
+}
+function active11(){
+ let a=calc(),mat=["ЛДСП","Фасад","ХДФ"][cutPage],raw=cuts(a.parts,mat,true);
+ return {mat,items:raw?items11(raw,a,mat).filter(p=>p.j===cutSheet):[]}
+}
+function check11(index,yes){
+ let p=active11().items.find(p=>p.index===index);if(!p)return;
+ if(yes)checked11.add(p.key);else checked11.delete(p.key);
+ showCut()
+}
+function labels11(items,mat){
+ if(!items.length)return "<p>Нет деталей.</p>";
+ let todo=items.filter(p=>p.review&&!checked11.has(p.key));
+ return "<h3>Этикетки · лист "+(cutSheet+1)+"</h3><p>"+mat+" · "+items.length+" шт. Стороны указываются по исходному чертежу. Д1 и Д2 вдоль первого размера, Ш1 и Ш2 вдоль второго. При повороте сверяйте с картой. Толщина кромки не вычтена.</p>"+
+ (todo.length?'<p style="color:#9b362b">Печать заблокирована. Сверьте стороны кромки · '+todo.length+'</p>':wide("Открыть этикетки","print11()"))+
+ items.filter(p=>p.review).map(p=>'<label style="display:block;border-bottom:1px solid #ccd7d4;padding:8px 0"><input style="width:auto" type="checkbox" '+(checked11.has(p.key)?"checked":"")+' onchange="check11('+p.index+',this.checked)"> Сверено · №'+(p.index+1)+' · модуль '+p.id+' · '+esc(p.n)+'<br>'+p.ox+' × '+p.oy+' → '+p.w+' × '+p.h+' · '+p.edge+'<br>На листе X '+p.x+', Y '+p.y+'</label>').join("")
+}
+function print11(){
+ let {mat,items}=active11();
+ if(!items.length||items.some(p=>p.review&&!checked11.has(p.key)))return showCut();
+ $("paper").innerHTML=btn("Назад в раскрой","showCut()")+btn("Печать / PDF","window.print()")+btn("CSV","export11()")+
+ '<section class="labels11">'+items.map(p=>'<article><small>'+esc(s.name)+' · '+mat+' · лист '+(p.j+1)+' · №'+(p.index+1)+'</small><h3>Модуль '+p.id+' · '+esc(p.n)+'</h3><strong>'+p.ox+' × '+p.oy+' мм</strong><p>На листе '+p.w+' × '+p.h+(p.rot?' · поворот 90°':'')+'<br>X '+p.x+' · Y '+p.y+'</p>Кромка по чертежу · '+p.edge+'<br><small>Без вычета кромки · для сверки</small></article>').join("")+'</section>';
+ $("paper").scrollTop=0
+}
+function export11(){
+ let {mat,items}=active11();if(items.some(p=>p.review&&!checked11.has(p.key)))return;
+ csv9([["Проект","Материал","Лист","№","Модуль","Деталь","Д","Ш","X","Y","Поворот","Кромка по чертежу"],...items.map(p=>[s.name,mat,p.j+1,p.index+1,p.id,p.n,p.ox,p.oy,p.x,p.y,p.rot?90:0,p.edge])],"labels-"+(cutSheet+1)+".csv")
+}
+function saw11(items,L,B,K,margin){
+ let steps=[],rest=[],blocked=[];
+ function split(list,x,y,w,h){
+ if(!list.length){if(w>0&&h>0)rest.push({x,y,w,h});return}
+ if(list.length===1&&list[0].w===w&&list[0].h===h)return;
+ let choices=[];
+ for(let vertical of [w>=h,w<h]){
+ let axis=vertical?"x":"y",len=vertical?"w":"h",start=vertical?x:y,end=start+(vertical?w:h);
+ for(let pos of new Set(list.flatMap(p=>[p[axis]+p[len],p[axis]-K]))){
+ if(pos<=start||pos>=end||pos+K>end)continue;
+ let left=[],right=[],ok=true;
+ for(let p of list){
+ if(p[axis]+p[len]<=pos)left.push(p);
+ else if(p[axis]>=pos+K)right.push(p);
+ else{ok=false;break}
+ }
+ if(ok&&(!left.length&&pos-start<K||!right.length&&end-pos-K>0&&end-pos-K<K))continue;if(ok)choices.push({vertical,axis,pos,start,left,right,score:Math.abs(left.length-right.length)})
+ }
+ }
+ let cut=choices.sort((a,b)=>a.score-b.score)[0];
+ if(!cut){blocked.push(...list);return}
+ let {vertical,axis,pos,start,left,right}=cut;
+ steps.push({x,y,w,h,axis,pos,offset:pos-start});
+ if(vertical){split(left,x,y,pos-x,h);split(right,pos+K,y,x+w-pos-K,h)}
+ else{split(left,x,y,w,pos-y);split(right,x,pos+K,w,y+h-pos-K)}
+ }
+ split(items,margin,margin,L-2*margin,B-2*margin);
+ let good=rest.filter(r=>Math.min(r.w,r.h)>=80&&Math.max(r.w,r.h)>=200);
+ return {steps,rest,good,blocked}
+}
+function plan11(items,raw){
+ if(!items.length)return "<p>Лист пуст</p>";
+ let {L,B,K,margin}=raw,{steps,rest,good,blocked}=saw11(items,L,B,K,margin);
+ let fill=items.reduce((s,r)=>s+r.w*r.h,0)*100/(L*B);
+ if(blocked.length)return "<p>Сквозные резы для всей раскладки не найдены. Нужна ручная проверка деталей "+blocked.map(p=>"№"+(p.index+1)).join(", ")+". Выберите «Вариант» → «Сквозные резы».</p>";
+ let fmt=r=>r.w+" × "+r.h+" · X "+r.x+" Y "+r.y;
+ let info="<h3>Лист "+(cutSheet+1)+" · "+fill.toFixed(1)+"% деталей</h3><p>Деловые остатки от 80 × 200 мм · "+good.length+". Мелкие · "+(rest.length-good.length)+". Расчёт после торцовки и пропила.</p>"+good.map(r=>"<p>"+fmt(r)+"</p>").join("");
+ if(cutTool==="Остатки")return info+btn("Выгрузить остатки CSV","rests11()");
+ if(!steps.length)return info;
+ cutStep11=Math.min(Math.max(0,cutStep11),steps.length-1);
+ let z=steps[cutStep11],v=z.axis==="x";
+ return '<h3>Рез '+(cutStep11+1)+' из '+steps.length+'</h3><p>Предварительная схема после торцовки. Начало координат сверху слева. Сверьте перед распилом.</p><svg width="100%" viewBox="0 0 '+L+' '+B+'"><rect width="'+L+'" height="'+B+'" fill="#eef0ed"/>'+items.map(p=>'<rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" fill="#adcfc5" stroke="white" stroke-width="6"/>').join("")+'<rect x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" fill="none" stroke="#154c45" stroke-width="16"/><path d="M '+(v?z.pos:z.x)+' '+(v?z.y:z.pos)+' '+(v?'v '+z.h:'h '+z.w)+'" stroke="#ce442c" stroke-width="22"/></svg><p>Заготовка '+fmt(z)+'<br>'+z.offset+' мм '+(v?'от левого':'от верхнего')+' края заготовки. Пропил '+K+' мм.</p>'+btn("Назад","cutStep11--;showCut()")+btn("Далее","cutStep11++;showCut()")+info
+}
+function rests11(){
+ let a=calc(),{items,mat}=active11(),{L,B,K,margin}=cuts(a.parts,mat,true),r=saw11(items,L,B,K,margin);if(r.blocked.length)return;
+ csv9([["Материал","Лист","X","Y","Длина","Ширина"],...r.good.map(p=>[mat,cutSheet+1,p.x,p.y,p.w,p.h])],"rests-"+(cutSheet+1)+".csv")
+}
+
+function variant11(){
+let current=!!s.straight11,other,now=calc();
+let original=s;try{s={...original,straight11:!current};other=calc()}finally{s=original}
+let pair=current?[other,now]:[now,other];
+return "<p>Способ раскладки для всех материалов влияет на количество листов и смету. Смена варианта сбрасывает сверку кромок.</p>"+pair.map((a,j)=>wide((j?"Сквозные резы":"Компактно")+(current===!!j?" ✓":"")+" · ЛДСП "+a.q[0]+" л. · "+(a.valid?money(a.total):"проверьте расчёт"),"s.straight11="+!!j+";cutSheet=cutStep11=0;refresh();showCut()")).join("")
+}
+function showCut(){
       const a=calc(),mat=["ЛДСП","Фасад","ХДФ"][cutPage],raw=cuts(a.parts,mat,true);
       if(!raw||cutSheet>=raw.count)cutSheet=0;
       let info="",tools=["Формат","Остатки","Импорт","Пропил","Текстура","Резы","Мельче","Крупнее","Вариант","PDF","Этикетки","DXF"];
       if(cutTool==="Формат")info=wide("Формат листа и цены","go(7,'formats')")+blank("Свой формат");
-      if(cutTool==="Остатки")info=draft("restL"+cutPage,"Длина")+draft("restW"+cutPage,"Ширина")+blank("Склад остатков");
+      
       if(cutTool==="Пропил")info=input("Пропил ЛДСП",s,"kerf",0,15)+input("Торцовка ЛДСП",s,"trim",0,100);
       if(cutTool==="Текстура")info=input("ЛДСП без поворота",s,"grain",0,1,"checkbox");
       if(cutTool==="DXF"||cutTool==="ЧПУ")info=tag("Экспорт в ЧПУ")+choice("cnc",["Деталь и присадка","Листы раскроя"])+tag("Деталь")+draft("cncId","Позиция","№")+tag("Установка")+choice("cncSide",["Пласть A","Пласть Б"])+tag("Проверка по артикулу")+blank("Экспорт и архив ZIP");
-      if(["Импорт","Резы","Этикетки","Вариант"].includes(cutTool))info=blank(cutTool);
-      let board=cuts(a.parts,mat);
+      if(cutTool==="Импорт")info=blank(cutTool);
+if(cutTool==="Вариант")info=variant11();
+if(raw){let items=items11(raw,a,mat).filter(p=>p.j===cutSheet);
+if(cutTool==="Этикетки")info=labels11(items,mat);
+if(["Остатки","Резы"].includes(cutTool))info=plan11(items,raw)}
+      let board=(s.straight11?'<div>Сквозные резы · предварительный расчёт</div>':'')+cuts(a.parts,mat);
       $("paper").innerHTML='<h2>Раскрой</h2><div class="cutlayout"><div id="board">'+board+'</div><div class="cutbar">'+wide("Экспорт в ЧПУ","cutTool='ЧПУ';showCut()")+wide("Остатки ХДФ","cutPage=2;cutTool='Остатки';showCut()")+
-      ["ЛДСП","Фасад","ХДФ"].map((l,j)=>btn(l,"cutPage="+j+";cutSheet=0;showCut()",cutPage===j)).join("")+'<hr>'+tools.map(l=>btn(l,l==="PDF"?"window.print()":l==="Крупнее"||l==="Мельче"?"resizeSheet("+(l==="Крупнее"?1.15:.87)+")":"cutTool=cutTool==='"+l+"'?'':'"+l+"';showCut()",cutTool===l)).join("")+
-      '<div id="cutTools">'+info.replaceAll('refresh()','refresh();showCut()')+'</div><hr>'+Array.from({length:raw?.count||0},(_,j)=>btn(j+1,"cutSheet="+j+";showCut()",j===cutSheet)).join("")+'<p>Печать всех листов выбранного материала</p></div></div>';
+      ["ЛДСП","Фасад","ХДФ"].map((l,j)=>btn(l,"cutPage="+j+";cutSheet=0;cutStep11=0;showCut()",cutPage===j)).join("")+'<hr>'+tools.map(l=>btn(l,l==="PDF"?"window.print()":l==="Крупнее"||l==="Мельче"?"resizeSheet("+(l==="Крупнее"?1.15:.87)+")":"cutTool=cutTool==='"+l+"'?'':'"+l+"';showCut()",cutTool===l)).join("")+
+      '<div id="cutTools">'+info.replaceAll('refresh()','refresh();showCut()')+'</div><hr>'+Array.from({length:raw?.count||0},(_,j)=>btn(j+1,"cutSheet="+j+";cutStep11=0;showCut()",j===cutSheet)).join("")+'<p>Печать всех листов выбранного материала</p></div></div>';
       $("board").querySelectorAll(".sheet").forEach((e,j)=>{e.classList.toggle("inactive",j!==cutSheet);if(e.previousSibling?.nodeType===3)e.previousSibling.textContent=""});
       $("modal").className="full5";if(!$("modal").open)$("modal").showModal()
     }
@@ -1343,7 +1438,7 @@ return issues;
               " мм</p>"+topInfo()
 }
     function refresh(){
-      init(s);
+      init(s);if(last&&last!==JSON.stringify(s))checked11.clear();
       i = Math.min(i, s.m.length - 1);
       let data = JSON.stringify(s);
       if (last && last !== data) {
@@ -2047,12 +2142,12 @@ return {...base10,old10,new10,...(choice10(0)?{...new10,missing:new10.errors,war
       const chip=mat==="ЛДСП",[L,B]=chip?formats[format]:[2800,mat==="Фасад"&&catalog.some(r=>role8(r)===1&&s.basket[r[3]]!==undefined)?1220:2070],margin=chip?s.trim:0,K=chip?s.kerf:4,locked=chip&&s.grain;
       let sheets = [],
         pieces = [];
-      for (let [id, n, a, x, y, count] of parts)
+      for (let [src,[id, n, a, x, y, count]] of parts.entries())
         if (a === mat)
-          while (count--) pieces.push([id,n,locked?x:Math.max(x,y),locked?y:Math.min(x,y)]);
+          while (count--) pieces.push([id,n,locked?x:Math.max(x,y),locked?y:Math.min(x,y),src,x,y]);
       function pack(sort,criterion){
         const boards=[],placed=[];
-        for(const [id,n,W,H] of [...pieces].sort(sort)){
+        for(const [id,n,W,H,src,ox,oy] of [...pieces].sort(sort)){
           let best=null;
           if(W>L-2*margin||H>B-2*margin)return null;
           for(let j=0;j<=boards.length;j++){
@@ -2063,12 +2158,22 @@ return {...base10,old10,new10,...(choice10(0)?{...new10,missing:new10.errors,war
             for(const f of boards[j])for(let [w,h] of (locked?[[W,H]]:[[W,H],[H,W]])){
               let u=f.l-w-K,v=f.b-h-K;
               if(u<0||v<0)continue;
+              if(s.straight11&&((u>0&&u<K)||(v>0&&v<K)))continue;
               let score=[Math.min(u,v)*10000+Math.max(u,v),f.l*f.b-w*h,(f.y+h)*10000+f.x][criterion];
-              if(!best||best.score>score)best={score,j,x:f.x,y:f.y,w,h};
+              if(!best||best.score>score)best={score,j,x:f.x,y:f.y,w,h,slot:f};
             }
           }
+          if(!best)return null;
           const {j,x,y,w,h}=best,X=x+w+K,Y=y+h+K,free=[];
-          placed.push({id,n,j,x,y,w,h});
+          placed.push({id,n,j,x,y,w,h,src,ox,oy});
+          if(s.straight11){
+ let f=best.slot,u=f.l-w-K,v=f.b-h-K;
+ boards[j]=boards[j].filter(z=>z!==f);
+ let vert=criterion===1?u<v:u>=v;
+ if(u>K)boards[j].push({x:X,y,l:u,b:vert?f.b:h+K});
+ if(v>K)boards[j].push({x,y:Y,l:vert?w+K:f.l,b:v});
+ continue
+}
           for(const f of boards[j]){
             const R=f.x+f.l,D=f.y+f.b;
             if(R<=x||D<=y||X<=f.x||Y<=f.y){free.push(f);continue}
@@ -2079,20 +2184,20 @@ return {...base10,old10,new10,...(choice10(0)?{...new10,missing:new10.errors,war
           }
           boards[j]=free.filter((f,i)=>!free.some((g,k)=>i!==k&&g.x<=f.x&&g.y<=f.y&&g.x+g.l>=f.x+f.l&&g.y+g.b>=f.y+f.b&&(k<i||g.l*g.b>f.l*f.b)));
         }
-        return {count:boards.length,placed};
+        return {count:boards.length,placed,L,B,K,margin};
       }
       let optimum;
       for(let order of [(a,b)=>b[2]*b[3]-a[2]*a[3],(a,b)=>b[2]-a[2],(a,b)=>b[3]-a[3]]){
         for(let criterion of [0,1,2]){
           let result=pack(order,criterion);
-          if(!result)return raw?null: "<p>Есть деталь крупнее листа.</p>";
+          if(!result)return raw?null: "<p>Не удалось разместить детали с заданными припусками. Проверьте формат и пропил.</p>";
           if(!optimum||result.count<optimum.count)optimum=result;
           if(pieces.length>200)break;
         }
         if(pieces.length>200)break;
       }
       if(raw)return optimum;
-      for(let {id,n,j,x,y,w,h} of optimum.placed){
+      let num11=0;for(let {id,n,j,x,y,w,h} of optimum.placed){
         const sheet=sheets[j]??={html:""};
         sheet.x=x;sheet.y=y;
         sheet.html +=
@@ -2104,7 +2209,7 @@ return {...base10,old10,new10,...(choice10(0)?{...new10,missing:new10.errors,war
           w * 100 / L +
           "%;height:" +
           h * 100 / B +
-          '%">№' +
+          '%">№' + (++num11) + ' · М' +
           id +
           " " +
           n +
