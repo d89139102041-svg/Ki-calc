@@ -61,3 +61,16 @@ paint17=function(){let q=$("search17").value.toLowerCase().trim(),all=rows17(pic
 card17=function(g,mod=false){return btn(g,"open17("+groups17.indexOf(g)+","+mod+")")};
 const moduleBeforeCompact21=module17;
 module17=function(m){let g=groups17.filter(x=>x!=="ЛДСП Egger");return '<h3>Комплектация шкафа</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px">'+g.map(x=>card17(x,true)).join("")+'</div>'+selected17(m).map((x,j)=>{let r=vendorIndex14.get(x.id);return r?'<p>'+esc(r[1])+' · '+x.q+' '+esc(r[5])+btn("Убрать","remove17("+j+")")+'</p>':""}).join("")};
+
+/* Compact navigation on both sides; preserve existing settings and actions. */
+function grid22(items){return '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:stretch">'+items.join("")+'</div>'}
+function fold22(title,html,open=false){return '<details '+(open?'open ':'')+'id="compact22_'+title.replace(/[^a-zа-яё0-9]/gi,"")+'" style="margin:5px 0;border:1px solid #ddd;border-radius:7px;padding:7px"><summary style="cursor:pointer;font-weight:600">'+title+'</summary>'+html+'</details>'}
+const paneBeforeCompact22=pane;
+pane=function(n,u,a){let p=paneBeforeCompact22(n,u,a);if(!p||typeof p[1]!=="string")return p;
+if(n===3&&!u){p[1]=fold22("Настройки фурнитуры",grid22(group.map(label=>btn(label,"sub("+JSON.stringify(label).replace(/"/g,"&quot;")+")"))))+fold22("Каталог комплектующих",grid22(groups17.filter(x=>x!=="ЛДСП Egger").map(x=>card17(x,true))),true);return p}
+if(u==="unit"){let h=p[1],at=h.indexOf("<h3>Комплектация шкафа</h3>");if(at>=0){let tail=h.slice(at),next=tail.indexOf("<h3>Механизм открывания</h3>");p[1]=fold22("Размеры, тип и настройки модуля",h.slice(0,at),true)+fold22("Фурнитура и наполнение",next<0?tail:tail.slice(0,next))+(next<0?"":fold22("Механизм открывания",tail.slice(next)));}return p}
+if(n===12&&!u){let h=p[1],at=h.indexOf("<h");p[1]=fold22("Выбор и добавление модулей",h,true);return p}
+if(n>=3&&n<=11){let h=p[1];p[1]=fold22("Настройки раздела",h,true);if([4,5,7].includes(n)&&!u)p[1]+=fold22("Каталог материалов и комплектующих",grid22(groups17.map(x=>card17(x,false))));}
+return p};
+const paintMenuBefore22=paintMenu;
+paintMenu=function(){paintMenuBefore22();let el=$("edit");if(!el)return;for(let row of el.querySelectorAll(".row,.cards")){row.style.gap="5px";row.style.flexWrap="wrap"}for(let b of el.querySelectorAll("button.menuitem")){b.style.minHeight="34px";b.style.padding="5px 8px"}for(let b of el.querySelectorAll("button")){b.style.overflowWrap="anywhere";b.style.whiteSpace="normal"}};
