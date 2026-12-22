@@ -46,3 +46,18 @@ function dishwasherWidth21(w){return Number(w)<=525?450:600}
 function dishwasherSet21(w){let m=s.m[i];if(m&&m.k===4){m.w=dishwasherWidth21(w);cacheKey=null;refresh()}}
 const inputBase21=input;input=function(label,obj,k,min,max,type="number"){if(obj===s.m[i]&&obj.k===4&&k==="w")return "<label>Ширина посудомойки, мм</label>"+btn("450 мм","dishwasherSet21(450)",obj.w===450)+btn("600 мм","dishwasherSet21(600)",obj.w===600);return inputBase21(label,obj,k,min,max,type)};
 const refreshBase21=refresh;refresh=function(){for(const m of s.m)if(m.k===4)m.w=dishwasherWidth21(m.w);return refreshBase21()};
+
+/* Compact catalog and standard oven module. */
+const refreshBeforeCompact21=refresh;
+refresh=function(){for(const m of s.m)if(m.k===3)m.w=600;return refreshBeforeCompact21()};
+const inputBeforeCompact21=input;
+input=function(label,obj,k,min,max,type="number"){if(obj===s.m[i]&&obj.k===3&&k==="w")return '<p>Ширина модуля духовки / варочной: <b>600 мм</b></p>';return inputBeforeCompact21(label,obj,k,min,max,type)};
+let brandFilter21="";
+function brand21(r){let str=r.join(" ");let brands=[["Blum",/\bblum\b|блюм/i],["Hettich",/hettich|хеттих/i],["Boyard",/boyard|боярд/i],["Grass",/\bgrass\b|грасс/i],["Hafele",/h[aä]fele|хефеле/i],["GTV",/\bgtv\b/i],["Firmax",/firmax/i],["FGV",/\bfgv\b/i],["Egger",/egger|эггер/i]];return brands.find(x=>x[1].test(str))?.[0]||"Другие / не указан"}
+const openBeforeCompact21=open17;
+open17=function(k,mod=false){brandFilter21="";openBeforeCompact21(k,mod)};
+function filterBrand21(v){brandFilter21=v;page17=0;paint17()}
+paint17=function(){let q=$("search17").value.toLowerCase().trim(),all=rows17(pick17.g),brands=[...new Set(all.map(brand21))].sort(),a=all.filter(r=>(!brandFilter21||brand21(r)===brandFilter21)&&q.split(/\s+/).every(w=>r.join(" ").toLowerCase().includes(w))),list=$("list17");list.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0">'+["",...brands].map((v,j)=>btn(v||"Все бренды","filterBrand21("+JSON.stringify(v).replace(/"/g,"&quot;")+")",brandFilter21===v)).join("")+'</div><p>'+a.length+' позиций</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px">'+a.slice(0,24*(page17+1)).map(r=>{let j=catalog.findIndex(x=>x[3]===r[3]),old=selected17(s.m[i]).find(x=>x.id===r[3]),rate=s.customPrice[r[3]]??(r[6]==="ТБМ"?null:r[4]);return '<article style="border:1px solid #ddd;border-radius:8px;padding:8px;min-width:0;font-size:12px;overflow-wrap:anywhere">'+(r[11]?'<img loading="lazy" style="width:100%;height:72px;object-fit:contain" src="'+esc(r[11])+'">':'')+'<b style="display:block;min-height:32px">'+esc(r[1])+'</b><div>'+esc(r[6])+' · '+esc(r[10]||r[3])+'</div><div>'+esc(r[5])+'</div><label>₽ <input style="width:100%" id="price17_'+j+'" type="number" min="0" step=".01" value="'+(rate??'')+'"></label>'+(pick17.mod?'<label>Кол. <input style="width:100%" id="qty17_'+j+'" type="number" min=".01" step=".01" value="'+(old?.q??1)+'"></label>':'')+btn(old?'Обновить':'Выбрать','apply17('+j+')')+'</article>'}).join("")+'</div>'+(a.length>24*(page17+1)?btn("Ещё 24","page17++;paint17()"):"")};
+card17=function(g,mod=false){return btn(g,"open17("+groups17.indexOf(g)+","+mod+")")};
+const moduleBeforeCompact21=module17;
+module17=function(m){let g=groups17.filter(x=>x!=="ЛДСП Egger");return '<h3>Комплектация шкафа</h3><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px">'+g.map(x=>card17(x,true)).join("")+'</div>'+selected17(m).map((x,j)=>{let r=vendorIndex14.get(x.id);return r?'<p>'+esc(r[1])+' · '+x.q+' '+esc(r[5])+btn("Убрать","remove17("+j+")")+'</p>':""}).join("")};
