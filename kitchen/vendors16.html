@@ -690,7 +690,7 @@ function export8(only=false){
  for(const [j,n,g,id,p,u,v,url,w1,w2] of catalog){
  const z=a.cart.find(x=>x.id===id);
  if(!only&&(!v||($('vendor14').value&&$('vendor14').value!==v)||($('kind14').value&&$('kind14').value!==g)||(+$('section8').value>=0&&+$('section8').value!==j)||(+$('section8').value===-2&&!z)||!$('find8').value.trim().toLowerCase().split(/\s+/).every(w=>vendorIndex14.get(id).join(' ').toLowerCase().includes(w))))continue;
- if(!only||z)rows.push([groups8[j].replace(/ · [0-9]+$/,''),n,g,v?vendorIndex14.get(id)[10]:id,p,u,s.customPrice[id]??(v==='ТБМ'?'':p),z?.qty??'',z?(z.qty*z.rate).toFixed(2):'',v||'Демо',url||'',w1??'',w2??'',...(vendorIndex14.get(id)?.slice(11,14)||['','',''])])
+ if(!only||z)rows.push([groups8[j].replace(/ · [0-9]+$/,''),n,g,v?vendorIndex14.get(id)[10]:id,p,u,s.customPrice[id]??(v==='ТБМ'?'':p),z?.qty??'',z?(z.qty*z.rate).toFixed(2):'',v||'Демо',url||'',w1??'',w2??'',...(vendorIndex14.get(id)?.slice(11,14).map(x=>x??'')||['','',''])])
  }
  saveFile(only?'selection.csv':'KI-16.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n'))
 }
