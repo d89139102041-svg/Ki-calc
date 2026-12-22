@@ -41,3 +41,8 @@ function travel21(m,D){return Math.max(0,Math.min(D-35,Number(m.travel21)||420))
 function setPull21(v){if(s.m[i]){s.m[i].pull21=v;cacheKey=null;refresh()}}
 function setTravel21(v){if(s.m[i]&&Number(v)>=50&&Number(v)<=900){s.m[i].travel21=Number(v);cacheKey=null;refresh()}}
 const pane21=pane;pane=function(n,u,a){let p=pane21(n,u,a),m=s.m[i];if(u==="unit"&&m&&[0,6].includes(m.k))p[1]+='<h3>Механизм открывания</h3>'+btn("Распашной","setPull21(false)",!pull21(m))+btn("Выдвижной блок","setPull21(true)",pull21(m))+(pull21(m)?'<label>Ход направляющих, мм <input type="number" min="50" max="900" value="'+(m.travel21||420)+'" onchange="setTravel21(this.value)"></label><p>Наполнение схематичное; ход сверить с паспортом фурнитуры.</p>':'');return p};
+
+function dishwasherWidth21(w){return Number(w)<=525?450:600}
+function dishwasherSet21(w){let m=s.m[i];if(m&&m.k===4){m.w=dishwasherWidth21(w);cacheKey=null;refresh()}}
+const inputBase21=input;input=function(label,obj,k,min,max,type="number"){if(obj===s.m[i]&&obj.k===4&&k==="w")return "<label>Ширина посудомойки, мм</label>"+btn("450 мм","dishwasherSet21(450)",obj.w===450)+btn("600 мм","dishwasherSet21(600)",obj.w===600);return inputBase21(label,obj,k,min,max,type)};
+const refreshBase21=refresh;refresh=function(){for(const m of s.m)if(m.k===4)m.w=dishwasherWidth21(m.w);return refreshBase21()};
